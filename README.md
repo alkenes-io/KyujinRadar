@@ -110,6 +110,10 @@ npm run test:e2e         # 无头浏览器打开 tests/fixtures/ 里的样例页
 
 规则依据和各平台正文写法的调研见 [docs/research-notes.md](docs/research-notes.md)，完整规则表见 [docs/rules.md](docs/rules.md)。
 
+## 隐私
+
+不收集、不上传任何数据，详见 [PRIVACY.md](PRIVACY.md)。
+
 ## 许可
 
 [MIT License](LICENSE)
