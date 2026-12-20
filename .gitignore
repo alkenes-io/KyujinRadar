@@ -1,0 +1,9 @@
+node_modules/
+tests/out/
+*.zip
+*.crx
+*.pem
+.DS_Store
+
+# 桌面 App 存放的预览副本，不属于仓库
+Claude outputs/

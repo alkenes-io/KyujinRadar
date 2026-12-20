@@ -1,0 +1,5 @@
+{
+  "extName": { "message": "KyujinRadar 求人排雷" },
+  "extDescription": { "message": "一键扫描日本求人票：本地正则匹配固定残业、年间休日、雇佣形态等风险词，红黄绿高亮并汇总，附 Offer 真实时薪计算器。不联网。" },
+  "actionTitle": { "message": "扫描这页求人（Alt+Shift+K）" }
+}

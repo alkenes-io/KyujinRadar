@@ -1,0 +1,5 @@
+{
+  "extName": { "message": "KyujinRadar — Japanese Job Posting Red-Flag Scanner" },
+  "extDescription": { "message": "One-click local scan of Japanese job postings: highlights red flags (fixed overtime, annual holidays, contract type…) in red/yellow/green, with a real-hourly-wage calculator. No network access." },
+  "actionTitle": { "message": "Scan this job posting (Alt+Shift+K)" }
+}

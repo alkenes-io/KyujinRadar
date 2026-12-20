@@ -1,0 +1,5 @@
+{
+  "extName": { "message": "KyujinRadar 求人票チェッカー" },
+  "extDescription": { "message": "求人票をワンクリックでスキャン。固定残業・年間休日・雇用形態などをローカル正規表現で検出し、赤・黄・緑でハイライト。オファーの実質時給計算機つき。通信なし。" },
+  "actionTitle": { "message": "このページの求人をスキャン（Alt+Shift+K）" }
+}

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>求人検索（テスト用・左右分割レイアウト）</title>
+<style>
+  body{margin:0;font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f3f2f1;color:#222}
+  header{background:#fff;padding:14px 24px;border-bottom:1px solid #ddd}
+  .layout{display:flex;gap:24px;max-width:1200px;margin:0 auto;padding:16px}
+  .list{width:440px}
+  .card{background:#fff;border:1px solid #ddd;border-radius:12px;padding:16px;margin-bottom:14px;height:260px}
+  .card a{color:#2557a7;font-weight:700;font-size:18px;text-decoration:none}
+  .tag{display:inline-block;background:#f3f2f1;border-radius:6px;padding:2px 8px;margin:4px 4px 0 0;font-size:13px}
+  .detail{flex:1;position:sticky;top:0;height:100vh;overflow-y:auto;background:#fff;border:1px solid #ddd;border-radius:12px;padding:0 24px}
+  .detail h2{font-size:22px}
+  .detail h3{font-size:16px;margin:24px 0 6px}
+  .detail p{line-height:1.9;margin:0 0 10px}
+  .spacer{height:900px;color:#999}
+</style>
+</head>
+<body>
+<header>求人サンプル検索</header>
+<div class="layout">
+  <div class="list">
+    <div class="card"><a href="#">法律事務所のITリサーチ・分析担当</a><p>東京都 千代田区</p><span class="tag">月給 25万円～35万円</span><span class="tag">正社員</span></div>
+    <div class="card"><a href="#">【虎ノ門】アシスタント事務</a><p>東京都 港区</p><span class="tag">転勤なし</span><span class="tag">残業月20時間以内</span><span class="tag">積極採用中</span></div>
+    <div class="card"><a href="#">ホテル・コンビニなど多角経営企業の広報スタッフ</a><p>東京都 府中市</p><span class="tag">交通費支給</span><span class="tag">賞与あり</span></div>
+    <div class="card"><a href="#">営業事務（未経験歓迎）</a><p>東京都 新宿区</p><span class="tag">年間休日120日</span></div>
+    <div class="card"><a href="#">経理スタッフ</a><p>東京都 渋谷区</p><span class="tag">完全週休2日制</span></div>
+    <div class="card"><a href="#">カスタマーサポート</a><p>東京都 品川区</p><span class="tag">シフト制</span></div>
+    <div class="card"><a href="#">総務・人事</a><p>東京都 中央区</p><span class="tag">土日祝休み</span></div>
+  </div>
+  <div class="detail" id="detail">
+    <h2>[サンプル事業部]企画開発担当 商品企画</h2>
+    <p>株式会社サンプル　東京都 港区</p>
+    <p>月給 31.5万円 ～ 40.0万円 - 正社員</p>
+    <h3>勤務地</h3><p>東京都 港区</p>
+    <h3>企業名</h3><p>株式会社サンプル</p>
+    <h3>仕事の内容</h3>
+    <p>商品の企画・開発業務をお任せいたします。入社時点でグループ会社へ出向となります。勤務条件等は変更無。</p>
+    <div class="spacer">（仕事内容の詳細が続く）</div>
+    <h3>給与</h3><p>月給31.5万円～40.0万円<br>※固定残業代（月30時間分、6万円）を含む。超過分は別途支給</p>
+    <h3>勤務時間</h3><p>9:30～18:30（休憩60分）<br>残業：月平均25時間</p>
+    <div class="spacer">（勤務時間の詳細が続く）</div>
+    <h3>休日・休暇</h3><p>完全週休2日制（土日祝）　年間休日125日</p>
+    <h3>福利厚生</h3><p>社会保険完備／退職金制度あり／フレックスタイム制度あり</p>
+  </div>
+</div>
+</body>
+</html>
