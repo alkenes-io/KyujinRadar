@@ -188,7 +188,7 @@
         choresHours: { label: '食事・身支度・家事', unit: 'h/日' },
         takeHomeRate: { label: '手取り率（概算）', unit: '×' },
       },
-      dayParts: { sleep: '睡眠', chores: '生活', work: '所定', overtime: '残業', break: '休憩', commute: '通勤', free: '自由' },
+      dayParts: { sleep: '睡眠', chores: '生活', work: '所定', overtime: '残業', break: '昼休み', commute: '通勤', free: '自由' },
       source: '求人票から取り込みました（ハイライトした項目をご確認ください）：',
       prefilled: '取込済み',
       perDay: ' / 日',
