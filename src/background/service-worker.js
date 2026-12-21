@@ -6,6 +6,7 @@
 'use strict';
 
 const CONTENT_FILES = [
+  'src/shared/i18n.js',
   'src/shared/normalize.js',
   'src/rules/rules.js',
   'src/core/engine.js',
@@ -32,7 +33,7 @@ async function scanTab(tab) {
     // chrome:// 页面、Chrome 网上应用店、PDF 查看器等无法注入
     await chrome.action.setBadgeBackgroundColor({ tabId: tab.id, color: '#8c959f' });
     await chrome.action.setBadgeText({ tabId: tab.id, text: '×' });
-    await chrome.action.setTitle({ tabId: tab.id, title: 'KyujinRadar：这个页面无法扫描（' + (e && e.message ? e.message : e) + '）' });
+    await chrome.action.setTitle({ tabId: tab.id, title: chrome.i18n.getMessage('cannotScan', [String(e && e.message ? e.message : e)]) });
   }
 }
 
@@ -46,7 +47,7 @@ chrome.action.onClicked.addListener((tab) => scanTab(tab));
 
 chrome.runtime.onInstalled.addListener(() => {
   chrome.contextMenus.removeAll(() => {
-    chrome.contextMenus.create({ id: 'kjr-calc', title: '打开 Offer 真实时薪计算器', contexts: ['action'] });
+    chrome.contextMenus.create({ id: 'kjr-calc', title: chrome.i18n.getMessage('openCalculator'), contexts: ['action'] });
   });
 });
 
@@ -68,6 +69,6 @@ chrome.runtime.onMessage.addListener((msg, sender) => {
     const color = c.red ? '#cf222e' : c.yellow ? '#d4a72c' : '#1a7f37';
     chrome.action.setBadgeBackgroundColor({ tabId, color });
     chrome.action.setBadgeText({ tabId, text });
-    chrome.action.setTitle({ tabId, title: `KyujinRadar：高危 ${c.red}｜需核实 ${c.yellow}｜加分 ${c.green}` });
+    chrome.action.setTitle({ tabId, title: chrome.i18n.getMessage('countsTitle', [String(c.red), String(c.yellow), String(c.green)]) });
   }
 });

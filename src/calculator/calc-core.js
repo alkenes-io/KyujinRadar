@@ -11,6 +11,8 @@
 (function (root) {
   'use strict';
   const KJR = (root.KJR = root.KJR || {});
+  // L(中文, 日语)：按界面语言二选一；没加载 i18n.js 时（Node 测试）用中文
+  const L = KJR.L || ((zh) => zh);
 
   const DEFAULTS = {
     name: 'Offer',
@@ -131,21 +133,21 @@
       warnings: [],
     };
 
-    if (fixedUnderpaid) r.warnings.push({ level: 'red', text: `固定残业代单价约 ${Math.round(fixedRate)} 円/h；基本給时薪 × 1.25 ≈ ${Math.round(legalOtRate)} 円/h（劳基法第37条：时间外劳动割增25%以上）。` });
-    if (p.fixedOtHours >= 45) r.warnings.push({ level: 'red', text: `固定残业 ${p.fixedOtHours}h/月，超过36协定的一般上限（月45h）。` });
-    if (p.actualOt >= 80) r.warnings.push({ level: 'red', text: `实际加班 ${p.actualOt}h/月。厚労省过劳工伤认定基准：发病前2–6个月平均每月80h。` });
-    else if (p.actualOt >= 45) r.warnings.push({ level: 'red', text: `实际加班 ${p.actualOt}h/月，超过36协定的一般上限（月45h）。` });
-    if (unpaidOtHours > 0) r.warnings.push({ level: 'red', text: `每月约 ${round1(unpaidOtHours)}h 加班未计加班费。` });
-    if (p.holidays < 105) r.warnings.push({ level: 'red', text: `年间休日 ${p.holidays} 天。每天8小时、每周40小时的法定工时下，年间休日约105天为下限。` });
-    if (p.fixedOtHours > 0 && p.actualOt < p.fixedOtHours) r.warnings.push({ level: 'green', text: `实际加班少于固定残业时长；固定残业代按约定时长支付。` });
-    if (workdayFree < 2) r.warnings.push({ level: 'yellow', text: `工作日每天自由时间约 ${round1(workdayFree)} 小时。` });
+    if (fixedUnderpaid) r.warnings.push({ level: 'red', text: L(`固定残业代单价约 ${Math.round(fixedRate)} 円/h；基本給时薪 × 1.25 ≈ ${Math.round(legalOtRate)} 円/h（劳基法第37条：时间外劳动割增25%以上）。`, `固定残業代の時間単価は約 ${Math.round(fixedRate)} 円/h、基本給の時給 × 1.25 は約 ${Math.round(legalOtRate)} 円/h です（労働基準法第37条：時間外労働の割増率は25%以上）。`) });
+    if (p.fixedOtHours >= 45) r.warnings.push({ level: 'red', text: L(`固定残业 ${p.fixedOtHours}h/月，超过36协定的一般上限（月45h）。`, `固定残業 ${p.fixedOtHours}h/月：36協定の原則的な上限（月45h）を超えています。`) });
+    if (p.actualOt >= 80) r.warnings.push({ level: 'red', text: L(`实际加班 ${p.actualOt}h/月。厚労省过劳工伤认定基准：发病前2–6个月平均每月80h。`, `実際の残業 ${p.actualOt}h/月：厚生労働省の過労死等の労災認定基準は、発症前2〜6か月の平均で月80hです。`) });
+    else if (p.actualOt >= 45) r.warnings.push({ level: 'red', text: L(`实际加班 ${p.actualOt}h/月，超过36协定的一般上限（月45h）。`, `実際の残業 ${p.actualOt}h/月：36協定の原則的な上限（月45h）を超えています。`) });
+    if (unpaidOtHours > 0) r.warnings.push({ level: 'red', text: L(`每月约 ${round1(unpaidOtHours)}h 加班未计加班费。`, `毎月約 ${round1(unpaidOtHours)}h の残業が残業代の計算に含まれていません。`) });
+    if (p.holidays < 105) r.warnings.push({ level: 'red', text: L(`年间休日 ${p.holidays} 天。每天8小时、每周40小时的法定工时下，年间休日约105天为下限。`, `年間休日 ${p.holidays} 日：1日8時間・週40時間の法定労働時間の場合、年間休日は約105日が下限です。`) });
+    if (p.fixedOtHours > 0 && p.actualOt < p.fixedOtHours) r.warnings.push({ level: 'green', text: L(`实际加班少于固定残业时长；固定残业代按约定时长支付。`, `実際の残業は固定残業時間より少なく、固定残業代は定められた時間分が支給されます。`) });
+    if (workdayFree < 2) r.warnings.push({ level: 'yellow', text: L(`工作日每天自由时间约 ${round1(workdayFree)} 小时。`, `勤務日の自由時間は1日約 ${round1(workdayFree)} 時間です。`) });
     // 最低工资检查（厚労省的方法：月给 − 加班费等除外项）÷ 月平均所定劳动时间。
     // 这里把「月薪 − 固定残业代」当作可算入部分；通勤手当、家属手当等本应除外，所以结果偏宽松。
     if (p.minWage > 0 && base > 0) {
       if (baseHourly < p.minWage) {
-        r.warnings.push({ level: 'red', text: `「月薪 − 固定残业代」折算时薪约 ${Math.round(baseHourly)} 円，低于填写的最低工资 ${p.minWage} 円（最低賃金法规定工资不得低于地区最低工资）。` });
+        r.warnings.push({ level: 'red', text: L(`「月薪 − 固定残业代」折算时薪约 ${Math.round(baseHourly)} 円，低于填写的最低工资 ${p.minWage} 円（最低賃金法规定工资不得低于地区最低工资）。`, `「月給 − 固定残業代」の時給換算は約 ${Math.round(baseHourly)} 円で、入力した最低賃金 ${p.minWage} 円を下回っています（最低賃金法により、賃金は地域別最低賃金以上とする必要があります）。`) });
       } else if (baseHourly < p.minWage * 1.05) {
-        r.warnings.push({ level: 'yellow', text: `「月薪 − 固定残业代」折算时薪约 ${Math.round(baseHourly)} 円，在最低工资 ${p.minWage} 円的105%以内。计算最低工资时，通勤手当、家属手当等不计入。` });
+        r.warnings.push({ level: 'yellow', text: L(`「月薪 − 固定残业代」折算时薪约 ${Math.round(baseHourly)} 円，在最低工资 ${p.minWage} 円的105%以内。计算最低工资时，通勤手当、家属手当等不计入。`, `「月給 − 固定残業代」の時給換算は約 ${Math.round(baseHourly)} 円で、最低賃金 ${p.minWage} 円の105%以内です。最低賃金の計算では、通勤手当・家族手当などは算入されません。`) });
       }
     }
     return r;

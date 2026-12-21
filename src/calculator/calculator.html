@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Offer 真实时薪与自由时间 · KyujinRadar</title>
+<title data-t="pageTitle">Offer 真实时薪与自由时间 · KyujinRadar</title>
 <link rel="icon" href="../../icons/icon32.png">
 <link rel="stylesheet" href="calculator.css">
 </head>
@@ -12,21 +12,21 @@
   <div class="title">
     <img src="../../icons/icon48.png" alt="" width="28" height="28">
     <div>
-      <h1>Offer 真实时薪与自由时间</h1>
-      <p class="sub">按加班、午休、通勤在内的全部占用时间计算时薪。最多同时对比 3 个 Offer。</p>
+      <h1 data-t="h1">Offer 真实时薪与自由时间</h1>
+      <p class="sub" data-t="sub">按加班、午休、通勤在内的全部占用时间计算时薪。最多同时对比 3 个 Offer。</p>
     </div>
   </div>
   <div class="actions">
-    <button id="add" type="button">＋ 添加对比</button>
-    <button id="reset" type="button" class="ghost">全部重置</button>
+    <button id="add" type="button" data-t="add">＋ 添加对比</button>
+    <button id="reset" type="button" class="ghost" data-t="reset">全部重置</button>
   </div>
 </header>
 
 <main id="cols" class="cols" aria-live="polite"></main>
 
 <section class="notes">
-  <h2>怎么算的</h2>
-  <ul>
+  <h2 data-t="howTitle">怎么算的</h2>
+  <ul data-t-html="howList">
     <li><b>名义时薪</b> = 年收 ÷ 合同上的所定劳动时间（(365 − 年间休日) × 每日所定）。</li>
     <li><b>实际时薪</b> = 年收 ÷（实际出勤天数 × 每日所定 + 实际加班）。有给休假算带薪，不算劳动时间。</li>
     <li><b>真实时薪</b> = 年收 ÷（实际劳动 + 午休 + 往返通勤）。</li>
@@ -35,34 +35,34 @@
     <li><b>自由时间</b> = 24h − 睡眠 − 生活杂务 − 工作占用；休息日只减睡眠和杂务。</li>
     <li><b>最低工资口径时薪</b> =（月薪 − 固定残业代）÷ 月平均所定劳动时间。按厚労省的计算方法，通勤手当、家属手当等也不计入，此处未扣除。最低賃金法规定工资不得低于地区最低工资。<a href="https://www.mhlw.go.jp/stf/newpage_75950.html" target="_blank" rel="noopener noreferrer">令和8年度各地最低工资</a>。</li>
   </ul>
-  <p class="fine">仅供比较参考，不构成薪资或法律意见。数据只保存在本机浏览器。</p>
+  <p class="fine" data-t="fine">仅供比较参考，不构成薪资或法律意见。数据只保存在本机浏览器。</p>
 </section>
 
 <template id="col-tpl">
   <article class="col">
     <div class="col-head">
-      <input class="name" data-k="name" aria-label="Offer 名称" maxlength="30">
-      <button type="button" class="del ghost" title="删除这一列">✕</button>
+      <input class="name" data-k="name" data-t-aria="colName" aria-label="Offer 名称" maxlength="30">
+      <button type="button" class="del ghost" data-t-title="delCol" title="删除这一列">✕</button>
     </div>
     <p class="source" hidden></p>
     <div class="result">
       <div class="big">
-        <div class="big-label">真实时薪（含加班·午休·通勤）</div>
+        <div class="big-label" data-t="bigLabel">真实时薪（含加班·午休·通勤）</div>
         <div class="big-num"><span data-r="hourlyReal"></span><small> /h</small></div>
-        <div class="big-sub">到手约 <b data-r="hourlyRealNet"></b> /h</div>
+        <div class="big-sub"><span data-t="netPrefix">到手约</span> <b data-r="hourlyRealNet"></b> /h</div>
       </div>
-      <div class="daybar" aria-label="一个工作日的 24 小时"></div>
+      <div class="daybar" data-t-aria="daybar" aria-label="一个工作日的 24 小时"></div>
       <div class="legend"></div>
       <dl class="kv">
-        <dt>年收（额面）</dt><dd data-r="annualGross"></dd>
-        <dt>到手年收（粗估）</dt><dd data-r="annualNet"></dd>
-        <dt>最低工资口径时薪</dt><dd data-r="minWageHourly"></dd>
-        <dt>名义时薪</dt><dd data-r="hourlyNominal"></dd>
-        <dt>实际时薪</dt><dd data-r="hourlyActual"></dd>
-        <dt>每年被工作占用</dt><dd data-r="annualBoundHours"></dd>
-        <dt>工作日自由时间</dt><dd data-r="workdayFree"></dd>
-        <dt>平均每周自由时间</dt><dd data-r="weeklyFree"></dd>
-        <dt>自由时间占清醒时间</dt><dd data-r="freeShare"></dd>
+        <dt data-t="kv_annualGross">年收（额面）</dt><dd data-r="annualGross"></dd>
+        <dt data-t="kv_annualNet">到手年收（粗估）</dt><dd data-r="annualNet"></dd>
+        <dt data-t="kv_minWageHourly">最低工资口径时薪</dt><dd data-r="minWageHourly"></dd>
+        <dt data-t="kv_hourlyNominal">名义时薪</dt><dd data-r="hourlyNominal"></dd>
+        <dt data-t="kv_hourlyActual">实际时薪</dt><dd data-r="hourlyActual"></dd>
+        <dt data-t="kv_annualBoundHours">每年被工作占用</dt><dd data-r="annualBoundHours"></dd>
+        <dt data-t="kv_workdayFree">工作日自由时间</dt><dd data-r="workdayFree"></dd>
+        <dt data-t="kv_weeklyFree">平均每周自由时间</dt><dd data-r="weeklyFree"></dd>
+        <dt data-t="kv_freeShare">自由时间占清醒时间</dt><dd data-r="freeShare"></dd>
       </dl>
       <ul class="warns"></ul>
     </div>
@@ -70,6 +70,7 @@
   </article>
 </template>
 
+<script src="../shared/i18n.js"></script>
 <script src="../shared/normalize.js"></script>
 <script src="calc-core.js"></script>
 <script src="calculator.js"></script>

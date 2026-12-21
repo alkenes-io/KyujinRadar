@@ -63,6 +63,7 @@
 ```
 manifest.json                 MV3；权限：activeTab, scripting, contextMenus
 src/background/service-worker.js   点击图标时注入内容脚本、角标、右键菜单、打开计算器
+src/shared/i18n.js            界面语言：中文浏览器显示中文，其他显示日语
 src/shared/normalize.js       全角→半角（一字换一字，保证高亮位置不偏移）、日元金额解析
 src/rules/rules.js            规则库（正则 + 数值判定 + 说明文字）
 src/core/engine.js            纯函数：匹配、去重、上下文截取、缺失项检查、分组统计
@@ -75,6 +76,7 @@ tests/                        Node 单元测试 + 样例求人页 + Playwright �
 docs/                         调研笔记、规则一览
 ```
 
+- 界面语言：日语（默认）和简体中文。文案写在各文件里，形如 `L(中文, 日语)`；商店名称和简介在 `_locales/`。
 - 语言：纯 JavaScript（ES2020+，无构建步骤、无依赖），可以直接加载。
 - 核心逻辑（`normalize / rules / engine / extract / calc-core`）不依赖 DOM，在 Node 里直接测试。
 - 内容脚本挂在 `globalThis.KJR` 命名空间下，运行在扩展的隔离环境，不污染网页。

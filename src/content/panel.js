@@ -5,7 +5,7 @@
   'use strict';
   const KJR = (root.KJR = root.KJR || {});
 
-  const STR = {
+  const ZH = {
     title: 'KyujinRadar',
     subtitle: '求人排雷',
     red: '高危',
@@ -27,16 +27,51 @@
     srcTag: '原文',
     noteTag: '说明',
     filterAll: '显示全部',
+    filterOnly: (lv) => `只看${lv}`,
     onPage: (i, n) => (n > 1 ? `第 ${i}/${n} 处` : ''),
     hint: '点条目跳到原文；选中一段文字后再点图标，只扫描选中部分。',
   };
+
+  const JA = {
+    title: 'KyujinRadar',
+    subtitle: '求人票チェッカー',
+    red: '重点確認',
+    yellow: '要確認',
+    green: '注目項目',
+    unit: '件',
+    rescan: '再スキャン',
+    calc: 'この求人で実質時給を計算',
+    collapse: '折りたたむ',
+    expand: '展開する',
+    close: '閉じてハイライトを消去',
+    hideMarks: 'ハイライトを非表示',
+    showMarks: 'ハイライトを表示',
+    scope: { selection: '範囲：選択したテキスト', posting: '範囲：求人票本文（自動判別）', main: '範囲：ページのメイン部分', body: '範囲：ページ全体' },
+    marks: (n) => `ハイライト ${n} 箇所`,
+    notPosting: '求人票によくある項目（給与・勤務地・休日など）が見つかりませんでした。',
+    empty: '該当する項目はありません。',
+    missingTag: 'ページ内に記載が見つかりません',
+    srcTag: '原文',
+    noteTag: '解説',
+    filterAll: 'すべて表示',
+    filterOnly: (lv) => `${lv}のみ表示`,
+    onPage: (i, n) => (n > 1 ? `${i}/${n} 件目` : ''),
+    hint: '項目をクリックすると原文へ移動します。テキストを選択してからアイコンを押すと、選択範囲のみをスキャンします。',
+  };
+
+  const STR = KJR.lang === 'zh' ? ZH : JA;
+
+  // 汉字字形跟随界面语言：日语界面把日文字体排在前面，避免 Windows 上显示成中文字形
+  const FONT = KJR.lang === 'zh'
+    ? '-apple-system,BlinkMacSystemFont,"Hiragino Sans","PingFang SC","Noto Sans CJK SC","Yu Gothic UI",sans-serif'
+    : '-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Meiryo","Noto Sans CJK JP","Noto Sans JP",sans-serif';
 
   const CSS = `
     :host{all:initial}
     *{box-sizing:border-box}
     .card{position:fixed;right:16px;bottom:16px;width:380px;max-width:calc(100vw - 24px);max-height:min(70vh,640px);
       display:flex;flex-direction:column;background:#fff;color:#1f2328;border:1px solid #d0d7de;border-radius:12px;
-      box-shadow:0 8px 28px rgba(0,0,0,.18);font:13px/1.5 -apple-system,BlinkMacSystemFont,"Hiragino Sans","PingFang SC","Noto Sans CJK SC","Yu Gothic UI",sans-serif;
+      box-shadow:0 8px 28px rgba(0,0,0,.18);font:13px/1.5 ${FONT};
       z-index:2147483647;overflow:hidden}
     .card.collapsed{max-height:none}
     .card.collapsed .body,.card.collapsed .meta{display:none}
@@ -128,7 +163,7 @@
 
   function build() {
     const { result, handlers } = state;
-    const card = el('div', { class: 'card' + (state.collapsed ? ' collapsed' : '') });
+    const card = el('div', { class: 'card' + (state.collapsed ? ' collapsed' : ''), lang: KJR.lang === 'zh' ? 'zh-CN' : 'ja' });
     if (state.pos) {
       card.style.left = state.pos.x + 'px';
       card.style.top = state.pos.y + 'px';
@@ -155,13 +190,13 @@
     makeDraggable(header, card);
     card.appendChild(header);
 
-    // 统计行：高危 X 项｜需核实 Y 项｜加分 Z 项
+    // 统计行：高危 X 项｜需核实 Y 项｜加分 Z 项（日语：重点確認 X 件｜要確認 Y 件｜注目項目 Z 件）
     const stats = el('div', { class: 'stats' });
     KJR.LEVELS.forEach((lv, i) => {
       if (i) stats.appendChild(el('span', { class: 'sep', text: '｜' }));
       stats.appendChild(el('button', {
         class: `stat ${lv}` + (state.filter && state.filter !== lv ? ' dim' : ''),
-        title: state.filter === lv ? STR.filterAll : `只看${STR[lv]}`,
+        title: state.filter === lv ? STR.filterAll : STR.filterOnly(STR[lv]),
         onclick: () => { state.filter = state.filter === lv ? null : lv; rerender(); },
       }, [STR[lv], el('b', { text: String(result.counts[lv]) }), STR.unit]));
     });
