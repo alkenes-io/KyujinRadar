@@ -5,61 +5,8 @@
   'use strict';
   const KJR = (root.KJR = root.KJR || {});
 
-  const ZH = {
-    title: 'KyujinRadar',
-    subtitle: '求人排雷',
-    red: '高危',
-    yellow: '需核实',
-    green: '加分',
-    unit: '项',
-    rescan: '重新扫描',
-    calc: '用这份求人算真实时薪',
-    collapse: '折叠',
-    expand: '展开',
-    close: '关闭并清除高亮',
-    hideMarks: '隐藏高亮',
-    showMarks: '显示高亮',
-    scope: { selection: '范围：选中的文字', posting: '范围：自动识别的求人正文', main: '范围：页面主内容', body: '范围：整个页面' },
-    marks: (n) => `页面高亮 ${n} 处`,
-    notPosting: '页面中未识别到求人票的常见字段（給与・勤務地・休日等）。',
-    empty: '没有命中任何规则。',
-    missingTag: '页面中未找到相关记载',
-    srcTag: '原文',
-    noteTag: '说明',
-    filterAll: '显示全部',
-    filterOnly: (lv) => `只看${lv}`,
-    onPage: (i, n) => (n > 1 ? `第 ${i}/${n} 处` : ''),
-    hint: '点条目跳到原文；选中一段文字后再点图标，只扫描选中部分。',
-  };
-
-  const JA = {
-    title: 'KyujinRadar',
-    subtitle: '求人票チェッカー',
-    red: '重点確認',
-    yellow: '要確認',
-    green: '注目項目',
-    unit: '件',
-    rescan: '再スキャン',
-    calc: 'この求人で実質時給を計算',
-    collapse: '折りたたむ',
-    expand: '展開する',
-    close: '閉じてハイライトを消去',
-    hideMarks: 'ハイライトを非表示',
-    showMarks: 'ハイライトを表示',
-    scope: { selection: '範囲：選択したテキスト', posting: '範囲：求人票本文（自動判別）', main: '範囲：ページのメイン部分', body: '範囲：ページ全体' },
-    marks: (n) => `ハイライト ${n} 箇所`,
-    notPosting: '求人票によくある項目（給与・勤務地・休日など）が見つかりませんでした。',
-    empty: '該当する項目はありません。',
-    missingTag: 'ページ内に記載が見つかりません',
-    srcTag: '原文',
-    noteTag: '解説',
-    filterAll: 'すべて表示',
-    filterOnly: (lv) => `${lv}のみ表示`,
-    onPage: (i, n) => (n > 1 ? `${i}/${n} 件目` : ''),
-    hint: '項目をクリックすると原文へ移動します。テキストを選択してからアイコンを押すと、選択範囲のみをスキャンします。',
-  };
-
-  const STR = KJR.lang === 'zh' ? ZH : JA;
+  // 文案在 src/locales/<语言>.js
+  const STR = KJR.T.panel;
 
   // 汉字字形跟随界面语言：日语界面把日文字体排在前面，避免 Windows 上显示成中文字形
   const FONT = KJR.lang === 'zh'

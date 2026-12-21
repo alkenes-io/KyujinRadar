@@ -1,6 +1,10 @@
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert');
+// 单元测试按中文文案运行
+globalThis.KJR_LANG = 'zh';
+require('../src/locales/zh.js');
+require('../src/shared/i18n.js');
 require('../src/shared/normalize.js');
 const KJR = require('../src/calculator/calc-core.js');
 

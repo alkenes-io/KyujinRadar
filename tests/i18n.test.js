@@ -7,7 +7,7 @@ const path = require('path');
 const vm = require('vm');
 
 const ROOT = path.join(__dirname, '..');
-const FILES = ['src/shared/i18n.js', 'src/shared/normalize.js', 'src/rules/rules.js', 'src/core/engine.js', 'src/core/extract.js', 'src/calculator/calc-core.js', 'src/content/panel.js'];
+const FILES = ['src/locales/zh.js', 'src/locales/ja.js', 'src/shared/i18n.js', 'src/shared/normalize.js', 'src/rules/rules.js', 'src/core/engine.js', 'src/core/extract.js', 'src/calculator/calc-core.js', 'src/content/panel.js'];
 
 /** 在独立环境里按指定语言加载脚本（rules.js 等在加载时就按语言选好文案） */
 function load(lang, uiLang) {
@@ -77,4 +77,12 @@ test('中文界面不受影响', () => {
   const K = load('zh');
   assert.strictEqual(K.panel.STR.red, '高危');
   assert.ok(K.RULES.find((r) => r.id === 'fixed-ot-none').label === '无固定残业代');
+});
+
+test('各语言文件的键一致', () => {
+  const K = load('ja');
+  const keys = (o, pre = '') => Object.keys(o).flatMap((k) => (o[k] && typeof o[k] === 'object' && !Array.isArray(o[k]) ? keys(o[k], pre + k + '.') : [pre + k]));
+  // fields 的 jp（求人票原词）只在中文界面显示，不要求日语有
+  const norm = (o) => keys(o).filter((k) => !/^calc\.fields\.\w+\.jp$/.test(k)).sort();
+  assert.deepStrictEqual(norm(K.LOCALES.ja), norm(K.LOCALES.zh));
 });

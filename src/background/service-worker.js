@@ -6,6 +6,8 @@
 'use strict';
 
 const CONTENT_FILES = [
+  'src/locales/zh.js',
+  'src/locales/ja.js',
   'src/shared/i18n.js',
   'src/shared/normalize.js',
   'src/rules/rules.js',

@@ -5,6 +5,10 @@ const assert = require('node:assert');
 const fs = require('fs');
 const path = require('path');
 
+// 单元测试按中文文案运行
+globalThis.KJR_LANG = 'zh';
+require('../src/locales/zh.js');
+require('../src/shared/i18n.js');
 require('../src/shared/normalize.js');
 require('../src/rules/rules.js');
 require('../src/core/engine.js');
