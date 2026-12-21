@@ -2,6 +2,8 @@
 
 [简体中文](README.md) | **日本語**
 
+**[Chrome ウェブストアからインストール](https://chromewebstore.google.com/detail/gmfolbiaiibabniceigfdcoklblhjpeo)**
+
 日本の求人票を読むための Chrome 拡張機能です。アイコンをクリックすると、表示中のページ本文をローカルの正規表現でスキャンし、固定残業・年間休日・雇用形態などの記載を赤・黄・緑でハイライトして、右下のカードに一覧表示します。オファー比較用の時給シミュレーターつき。
 
 - **サイトを問わず動作**：求人サイトごとの DOM 解析ルールは持たず、テキストノードだけを読むため、サイトのデザイン変更の影響を受けません。doda、マイナビ転職、エン転職、ハローワーク、Green、Indeed の実際の求人ページでスキャン範囲を確認済みです（[docs/research-notes.md](docs/research-notes.md)）。
