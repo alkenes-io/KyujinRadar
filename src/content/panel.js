@@ -29,6 +29,8 @@
     button{all:unset;box-sizing:border-box;cursor:pointer;border-radius:6px;padding:3px 6px;color:#57606a;font-size:13px;line-height:1.2}
     button:hover{background:#f3f4f6;color:#1f2328}
     button:focus-visible{outline:2px solid #3b82f6}
+    .icon{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;padding:0}
+    .icon svg{width:16px;height:16px;display:block}
     .stats{display:flex;gap:0;padding:2px 12px 8px;font-size:13px;white-space:nowrap}
     .stat{all:unset;box-sizing:border-box;cursor:pointer;padding:2px 4px;border-radius:6px}
     .stat:hover{background:#f6f8fa}
@@ -81,6 +83,32 @@
     return e;
   }
 
+  // 标题栏的图标：同一尺寸的线条 SVG（Unicode 符号在各字体里大小不一）。
+  // 用 createElementNS 生成，不用 innerHTML，避免受网页 Trusted Types 策略影响
+  const HALF_R = 'M8 2.5a5.5 5.5 0 0 1 0 11z';
+  const HALF_L = 'M8 2.5a5.5 5.5 0 0 0 0 11z';
+  const ICONS = {
+    rescan: [['path', { d: 'M13 8a5 5 0 1 1-1.5-3.6' }], ['path', { d: 'M13 2.5v3h-3' }]],
+    marksOn: [['circle', { cx: 8, cy: 8, r: 5.5 }], ['path', { d: HALF_R, fill: 'currentColor', stroke: 'none' }]],
+    marksOff: [['circle', { cx: 8, cy: 8, r: 5.5 }], ['path', { d: HALF_L, fill: 'currentColor', stroke: 'none' }]],
+    collapse: [['path', { d: 'M4 6l4 4 4-4' }]],
+    expand: [['path', { d: 'M4 10l4-4 4 4' }]],
+    close: [['path', { d: 'M4 4l8 8M12 4l-8 8' }]],
+  };
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+
+  function svg(tag, attrs) {
+    const e = document.createElementNS(SVG_NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    return e;
+  }
+
+  function iconButton(name, label, onclick) {
+    const icon = svg('svg', { viewBox: '0 0 16 16', fill: 'none', stroke: 'currentColor', 'stroke-width': 1.6, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true' });
+    for (const [tag, attrs] of ICONS[name]) icon.appendChild(svg(tag, attrs));
+    return el('button', { class: 'icon', title: label, 'aria-label': label, onclick }, [icon]);
+  }
+
   function ensureHost() {
     if (host && host.isConnected) return;
     host = document.createElement('div');
@@ -121,18 +149,14 @@
     const header = el('header', null, [
       el('span', { class: 'brand' }, [STR.title, el('small', { text: STR.subtitle })]),
       el('span', { class: 'spacer' }),
-      el('button', { title: STR.rescan, 'aria-label': STR.rescan, text: '⟳', onclick: () => handlers.rescan() }),
-      el('button', {
-        title: state.marksVisible ? STR.hideMarks : STR.showMarks,
-        text: state.marksVisible ? '◐' : '◑',
-        onclick: () => { state.marksVisible = !state.marksVisible; KJR.dom.setMarksVisible(state.marksVisible); rerender(); },
+      iconButton('rescan', STR.rescan, () => handlers.rescan()),
+      iconButton(state.marksVisible ? 'marksOn' : 'marksOff', state.marksVisible ? STR.hideMarks : STR.showMarks, () => {
+        state.marksVisible = !state.marksVisible; KJR.dom.setMarksVisible(state.marksVisible); rerender();
       }),
-      el('button', {
-        title: state.collapsed ? STR.expand : STR.collapse,
-        text: state.collapsed ? '▴' : '▾',
-        onclick: () => { state.collapsed = !state.collapsed; rerender(); },
+      iconButton(state.collapsed ? 'expand' : 'collapse', state.collapsed ? STR.expand : STR.collapse, () => {
+        state.collapsed = !state.collapsed; rerender();
       }),
-      el('button', { title: STR.close, 'aria-label': STR.close, text: '✕', onclick: () => handlers.close() }),
+      iconButton('close', STR.close, () => handlers.close()),
     ]);
     makeDraggable(header, card);
     card.appendChild(header);
