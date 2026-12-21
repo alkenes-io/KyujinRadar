@@ -4,7 +4,9 @@
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);
-  font:14px/1.6 -apple-system,BlinkMacSystemFont,"Hiragino Sans","PingFang SC","Noto Sans CJK SC","Yu Gothic UI",sans-serif}
+  font:14px/1.6 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Meiryo","Noto Sans CJK JP","Noto Sans JP",sans-serif}
+/* 中文界面：中文字体优先 */
+html:lang(zh) body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","PingFang SC","Noto Sans CJK SC","Yu Gothic UI",sans-serif}
 .top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;max-width:1180px;margin:0 auto;padding:28px 20px 12px}
 .title{display:flex;gap:12px;align-items:center}
 h1{font-size:20px;margin:0}
@@ -60,7 +62,7 @@ button.ghost:hover{color:var(--ink);background:#fff}
 .field .unit{width:44px;color:var(--muted);font-size:12px}
 .field.check{justify-content:flex-start}
 .field.prefilled input[type=number]{background:#fff8d6;border-color:#e8cf6a}
-.field.prefilled .lab::after{content:"已带入";font-size:10px;color:#9a6700;background:#fff3c4;border-radius:4px;padding:0 4px;margin-left:6px}
+.field.prefilled .lab::after{content:attr(data-pre);font-size:10px;color:#9a6700;background:#fff3c4;border-radius:4px;padding:0 4px;margin-left:6px}
 
 .notes{max-width:1180px;margin:0 auto;padding:4px 20px 40px;color:#424a53;font-size:13px}
 .notes h2{font-size:14px;margin:8px 0}

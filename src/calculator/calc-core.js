@@ -131,21 +131,22 @@
       warnings: [],
     };
 
-    if (fixedUnderpaid) r.warnings.push({ level: 'red', text: `固定残业代单价约 ${Math.round(fixedRate)} 円/h；基本給时薪 × 1.25 ≈ ${Math.round(legalOtRate)} 円/h（劳基法第37条：时间外劳动割增25%以上）。` });
-    if (p.fixedOtHours >= 45) r.warnings.push({ level: 'red', text: `固定残业 ${p.fixedOtHours}h/月，超过36协定的一般上限（月45h）。` });
-    if (p.actualOt >= 80) r.warnings.push({ level: 'red', text: `实际加班 ${p.actualOt}h/月。厚労省过劳工伤认定基准：发病前2–6个月平均每月80h。` });
-    else if (p.actualOt >= 45) r.warnings.push({ level: 'red', text: `实际加班 ${p.actualOt}h/月，超过36协定的一般上限（月45h）。` });
-    if (unpaidOtHours > 0) r.warnings.push({ level: 'red', text: `每月约 ${round1(unpaidOtHours)}h 加班未计加班费。` });
-    if (p.holidays < 105) r.warnings.push({ level: 'red', text: `年间休日 ${p.holidays} 天。每天8小时、每周40小时的法定工时下，年间休日约105天为下限。` });
-    if (p.fixedOtHours > 0 && p.actualOt < p.fixedOtHours) r.warnings.push({ level: 'green', text: `实际加班少于固定残业时长；固定残业代按约定时长支付。` });
-    if (workdayFree < 2) r.warnings.push({ level: 'yellow', text: `工作日每天自由时间约 ${round1(workdayFree)} 小时。` });
+    const W = KJR.T.calc.warn; // 提醒文案在 src/locales/<语言>.js
+    if (fixedUnderpaid) r.warnings.push({ level: 'red', text: W.fixedUnderpaid(Math.round(fixedRate), Math.round(legalOtRate)) });
+    if (p.fixedOtHours >= 45) r.warnings.push({ level: 'red', text: W.fixedOtOver45(p.fixedOtHours) });
+    if (p.actualOt >= 80) r.warnings.push({ level: 'red', text: W.actualOt80(p.actualOt) });
+    else if (p.actualOt >= 45) r.warnings.push({ level: 'red', text: W.actualOt45(p.actualOt) });
+    if (unpaidOtHours > 0) r.warnings.push({ level: 'red', text: W.unpaidOt(round1(unpaidOtHours)) });
+    if (p.holidays < 105) r.warnings.push({ level: 'red', text: W.holidaysLow(p.holidays) });
+    if (p.fixedOtHours > 0 && p.actualOt < p.fixedOtHours) r.warnings.push({ level: 'green', text: W.fixedOtUnused });
+    if (workdayFree < 2) r.warnings.push({ level: 'yellow', text: W.littleFree(round1(workdayFree)) });
     // 最低工资检查（厚労省的方法：月给 − 加班费等除外项）÷ 月平均所定劳动时间。
     // 这里把「月薪 − 固定残业代」当作可算入部分；通勤手当、家属手当等本应除外，所以结果偏宽松。
     if (p.minWage > 0 && base > 0) {
       if (baseHourly < p.minWage) {
-        r.warnings.push({ level: 'red', text: `「月薪 − 固定残业代」折算时薪约 ${Math.round(baseHourly)} 円，低于填写的最低工资 ${p.minWage} 円（最低賃金法规定工资不得低于地区最低工资）。` });
+        r.warnings.push({ level: 'red', text: W.belowMinWage(Math.round(baseHourly), p.minWage) });
       } else if (baseHourly < p.minWage * 1.05) {
-        r.warnings.push({ level: 'yellow', text: `「月薪 − 固定残业代」折算时薪约 ${Math.round(baseHourly)} 円，在最低工资 ${p.minWage} 円的105%以内。计算最低工资时，通勤手当、家属手当等不计入。` });
+        r.warnings.push({ level: 'yellow', text: W.nearMinWage(Math.round(baseHourly), p.minWage) });
       }
     }
     return r;

@@ -1,5 +1,8 @@
 {
   "extName": { "message": "KyujinRadar 求人票チェッカー" },
-  "extDescription": { "message": "求人票をワンクリックでスキャン。固定残業・年間休日・雇用形態などをローカル正規表現で検出し、赤・黄・緑でハイライト。オファーの実質時給計算機つき。通信なし。" },
-  "actionTitle": { "message": "このページの求人をスキャン（Alt+Shift+K）" }
+  "extDescription": { "message": "求人票をワンクリックでスキャン。固定残業・年間休日・雇用形態などをローカル正規表現で検出し、赤・黄・緑でハイライト。オファー比較用の時給シミュレーターつき。通信なし。" },
+  "actionTitle": { "message": "このページの求人をスキャン（Alt+Shift+K）" },
+  "openCalculator": { "message": "時給シミュレーターを開く" },
+  "countsTitle": { "message": "KyujinRadar：重点確認 $RED$｜要確認 $YELLOW$｜注目項目 $GREEN$", "placeholders": { "red": { "content": "$1" }, "yellow": { "content": "$2" }, "green": { "content": "$3" } } },
+  "cannotScan": { "message": "KyujinRadar：このページはスキャンできません（$ERROR$）", "placeholders": { "error": { "content": "$1" } } }
 }

@@ -1,5 +1,8 @@
 {
   "extName": { "message": "KyujinRadar 求人排雷" },
   "extDescription": { "message": "一键扫描日本求人票：本地正则匹配固定残业、年间休日、雇佣形态等风险词，红黄绿高亮并汇总，附 Offer 真实时薪计算器。不联网。" },
-  "actionTitle": { "message": "扫描这页求人（Alt+Shift+K）" }
+  "actionTitle": { "message": "扫描这页求人（Alt+Shift+K）" },
+  "openCalculator": { "message": "打开 Offer 真实时薪计算器" },
+  "countsTitle": { "message": "KyujinRadar：高危 $RED$｜需核实 $YELLOW$｜加分 $GREEN$", "placeholders": { "red": { "content": "$1" }, "yellow": { "content": "$2" }, "green": { "content": "$3" } } },
+  "cannotScan": { "message": "KyujinRadar：这个页面无法扫描（$ERROR$）", "placeholders": { "error": { "content": "$1" } } }
 }

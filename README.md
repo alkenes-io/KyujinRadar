@@ -1,6 +1,8 @@
-# KyujinRadar 求人排雷
+# KyujinRadar 求人信息检查
 
-日本求人票排雷 Chrome 插件。点一下图标，扫描当前网页正文，用纯本地正则找出固定残业、年间休日、雇佣形态等条目，在原文上红/黄/绿高亮，并在右下角浮出汇总卡片；另附 Offer 真实时薪计算器。
+**简体中文** | [日本語](README.ja.md)
+
+帮助阅读日本求人票的 Chrome 插件。点一下图标，扫描当前网页正文，用纯本地正则找出固定残业、年间休日、雇佣形态等条目，在原文上红/黄/绿高亮，并在右下角浮出汇总卡片；另附 Offer 真实时薪计算器。
 
 - **全网通用**：不针对任何招聘网站写 DOM 解析规则，只读文本节点，网站改版不影响使用。已在 doda、マイナビ転職、エン転職、ハローワーク、Green、Indeed 的真实求人页上验证过扫描范围（见 [docs/research-notes.md](docs/research-notes.md)）。
 - **完全本地**：不联网、不上传，不申请任何网站的常驻权限（只用 `activeTab`）。
@@ -63,8 +65,10 @@
 ```
 manifest.json                 MV3；权限：activeTab, scripting, contextMenus
 src/background/service-worker.js   点击图标时注入内容脚本、角标、右键菜单、打开计算器
+src/locales/ja.js, zh.js      界面文案（日语、简体中文），键名一致
+src/shared/i18n.js            按浏览器语言选文案：中文浏览器显示中文，其他显示日语
 src/shared/normalize.js       全角→半角（一字换一字，保证高亮位置不偏移）、日元金额解析
-src/rules/rules.js            规则库（正则 + 数值判定 + 说明文字）
+src/rules/rules.js            规则库（正则 + 数值判定）
 src/core/engine.js            纯函数：匹配、去重、上下文截取、缺失项检查、分组统计
 src/core/extract.js           从正文提取月薪/固定残业/休日等，供计算器预填
 src/content/dom-scan.js       收集文本节点、包裹 <mark> 高亮、清除
@@ -75,6 +79,7 @@ tests/                        Node 单元测试 + 样例求人页 + Playwright �
 docs/                         调研笔记、规则一览
 ```
 
+- 界面语言：日语（默认）和简体中文。界面文案在 `src/locales/`，商店名称和简介在 `_locales/`。加一种语言 = 照着 `ja.js` 多放一个文件。
 - 语言：纯 JavaScript（ES2020+，无构建步骤、无依赖），可以直接加载。
 - 核心逻辑（`normalize / rules / engine / extract / calc-core`）不依赖 DOM，在 Node 里直接测试。
 - 内容脚本挂在 `globalThis.KJR` 命名空间下，运行在扩展的隔离环境，不污染网页。
@@ -88,11 +93,12 @@ docs/                         调研笔记、规则一览
   id: 'annual-holidays',
   level: 'yellow',               // 默认等级
   cat: 'holiday',
-  label: '年间休日',
   re: /(?:年間休日数?|年休)\s*(\d{2,3})\s*日/,
-  judge: (m) => +m[1] < 105 ? { level: 'red', label: `年間休日 ${m[1]}日（<105）` } : {},
+  judge: (m) => +m[1] < 105 ? { level: 'red', label: X.holidaysLow(m[1]) } : {},
 }
 ```
+
+标题和说明不写在规则里，按规则 ID 写在 `src/locales/ja.js` 和 `zh.js` 的 `rules` 里；带数值的标题是 `ruleText`（上面的 `X`）里的函数。
 
 - 文本已做全角→半角，正则里数字写半角即可。
 - 间隔用 `[^。\n]{0,N}?`，避免跨句。

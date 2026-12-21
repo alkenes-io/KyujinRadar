@@ -18,9 +18,9 @@ KyujinRadar 求人排雷（以下简称「本插件」）不收集、不上传�
 KyujinRadar（以下「本拡張機能」）は、ユーザーデータを収集・送信・販売しません。
 
 - **ページの内容**：アイコンのクリック、ショートカットキー、アイコンの右クリックメニューを操作したときにのみ、表示中のタブのテキストを読み取り、ブラウザ内のローカル正規表現で照合します。読み取った内容をサーバーへ送信することはありません。
-- **計算機**：計算機に入力した数値と、求人ページから取り込んだタイトル・URL は、お使いのブラウザの localStorage に保存され、次回計算機を開いたときの復元にのみ使われます。計算機の「全部重置」ボタンまたはアンインストールで消去されます。
-- **通信**：本拡張機能はネットワーク通信を行わず、第三者の解析サービスやリモートコードも使用しません。計算機ページには厚生労働省サイトへのリンクがあり、クリックしたときにのみ開きます。
-- **権限**：`activeTab` と `scripting` は、ユーザーが操作したときに表示中のページへスキャン用スクリプトを挿入するために使います。`contextMenus` はアイコンの右クリックメニューに「打开 Offer 真实时薪计算器」（計算機を開く）を追加するために使います。特定サイトへの常時アクセス権限は要求しません。
+- **シミュレーター**：シミュレーターに入力した数値と、求人ページから取り込んだタイトル・URL は、お使いのブラウザの localStorage に保存され、次回シミュレーターを開いたときの復元にのみ使われます。シミュレーターの「すべてリセット」ボタンまたはアンインストールで消去されます。
+- **通信**：本拡張機能はネットワーク通信を行わず、第三者の解析サービスやリモートコードも使用しません。シミュレーターページには厚生労働省サイトへのリンクがあり、クリックしたときにのみ開きます。
+- **権限**：`activeTab` と `scripting` は、ユーザーが操作したときに表示中のページへスキャン用スクリプトを挿入するために使います。`contextMenus` はアイコンの右クリックメニューに「時給シミュレーターを開く」を追加するために使います。特定サイトへの常時アクセス権限は要求しません。
 
 お問い合わせは GitHub の Issue からお願いします：https://github.com/alkenes-io/KyujinRadar/issues
 
@@ -29,8 +29,8 @@ KyujinRadar（以下「本拡張機能」）は、ユーザーデータを収集
 KyujinRadar ("the extension") does not collect, transmit or sell any user data.
 
 - **Page content**: Only when you click the toolbar icon, press the keyboard shortcut or use the icon's context menu, the extension reads the text of the current tab and matches it with local regular expressions inside your browser. Nothing is sent to any server.
-- **Calculator**: Values you enter in the calculator, and the title and URL carried over from a job posting, are stored in your browser's localStorage only to restore the calculator next time. The calculator's "全部重置" (reset all) button or uninstalling the extension clears them.
-- **Network**: The extension makes no network requests, uses no third-party analytics and loads no remote code. The calculator page contains a link to the website of Japan's Ministry of Health, Labour and Welfare, opened only if you click it.
-- **Permissions**: `activeTab` and `scripting` inject the scanning script into the current page when you act on it; `contextMenus` adds "打开 Offer 真实时薪计算器" (open the calculator) to the icon's context menu. No persistent host permissions are requested.
+- **Hourly wage simulator**: Values you enter in the simulator, and the title and URL carried over from a job posting, are stored in your browser's localStorage only to restore the simulator next time. The simulator's "すべてリセット" (reset all) button or uninstalling the extension clears them.
+- **Network**: The extension makes no network requests, uses no third-party analytics and loads no remote code. The simulator page contains a link to the website of Japan's Ministry of Health, Labour and Welfare, opened only if you click it.
+- **Permissions**: `activeTab` and `scripting` inject the scanning script into the current page when you act on it; `contextMenus` adds "時給シミュレーターを開く" (open the hourly wage simulator) to the icon's context menu. No persistent host permissions are requested.
 
 Questions: please open an issue at https://github.com/alkenes-io/KyujinRadar/issues

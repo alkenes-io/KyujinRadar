@@ -18,7 +18,7 @@ OUT = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / 'tests' / 'out'
 OUT.mkdir(parents=True, exist_ok=True)
 
 FILES = [
-    'src/shared/normalize.js', 'src/rules/rules.js', 'src/core/engine.js', 'src/core/extract.js',
+    'src/locales/zh.js', 'src/locales/ja.js', 'src/shared/i18n.js', 'src/shared/normalize.js', 'src/rules/rules.js', 'src/core/engine.js', 'src/core/extract.js',
     'src/content/dom-scan.js', 'src/content/panel.js', 'src/content/main.js',
 ]
 

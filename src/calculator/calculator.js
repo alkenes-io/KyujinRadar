@@ -9,37 +9,53 @@
   const STORE_KEY = 'kjr-calc-v1';
   const MAX_COLS = 3;
 
+  const C = KJR.T.calc; // 文案在 src/locales/<语言>.js
+
+  // 页面上的固定文字（HTML 里只放 data-t 键名）
+  document.documentElement.lang = KJR.lang === 'zh' ? 'zh-CN' : 'ja';
+  localize(document);
+  // howList 是语言文件里写死的固定文案，不含外部内容
+  for (const e of document.querySelectorAll('[data-t-html]')) e.innerHTML = C[e.dataset.tHtml];
+
+  /** 按 data-t / data-t-aria / data-t-title 填入文案（列是从模板克隆的，模板也要填） */
+  function localize(root) {
+    for (const e of root.querySelectorAll('[data-t]')) e.textContent = C.page[e.dataset.t];
+    for (const e of root.querySelectorAll('[data-t-aria]')) e.setAttribute('aria-label', C.page[e.dataset.tAria]);
+    for (const e of root.querySelectorAll('[data-t-title]')) e.setAttribute('title', C.page[e.dataset.tTitle]);
+  }
+
+  // 输入项；标题、单位、说明从 C.fields 取
   const FIELDS = [
-    { group: '薪资（給与）' },
-    { k: 'monthly', label: '月薪（额面）', jp: '月給', unit: '円', step: 1000, hint: '含固定残业代和定额手当的月总额' },
-    { k: 'fixedOtAmount', label: '其中固定残业代', jp: '固定残業代', unit: '円/月', step: 1000 },
-    { k: 'fixedOtHours', label: '固定残业时长', jp: '○時間分', unit: 'h/月', step: 1 },
-    { k: 'extraOtPaid', label: '超出部分另付加班费', jp: '超過分別途支給', type: 'check' },
-    { k: 'bonusMonths', label: '奖金', jp: '賞与', unit: '个月', step: 0.1, hint: '按「月薪 − 固定残业代」计算' },
-    { k: 'otherAnnual', label: '其他年收', jp: '決算賞与等', unit: '円/年', step: 10000 },
-    { k: 'minWage', label: '所在地最低工资', jp: '最低賃金', unit: '円/h', step: 1, hint: '令和8年度例：福冈 1,114、东京 1,280、全国加权平均 1,177' },
-    { group: '工时（勤務）' },
-    { k: 'holidays', label: '年间休日', jp: '年間休日', unit: '天', step: 1 },
-    { k: 'paidLeaveUsed', label: '实际休有给', jp: '有給取得', unit: '天/年', step: 1 },
-    { k: 'hoursPerDay', label: '每日所定工时', jp: '所定労働時間', unit: 'h', step: 0.25 },
-    { k: 'breakMinutes', label: '午休', jp: '休憩', unit: '分', step: 5 },
-    { k: 'actualOt', label: '实际月均加班', jp: '残業', unit: 'h/月', step: 1, hint: '每月平均加班小时数' },
-    { group: '生活' },
-    { k: 'commuteMin', label: '单程通勤', jp: '通勤', unit: '分', step: 5 },
-    { k: 'sleepHours', label: '睡眠', unit: 'h/天', step: 0.5 },
-    { k: 'choresHours', label: '吃饭洗漱家务', unit: 'h/天', step: 0.5 },
-    { k: 'takeHomeRate', label: '到手率（粗估）', jp: '手取り', unit: '×', step: 0.01 },
-  ];
+    { group: 'pay' },
+    { k: 'monthly', step: 1000 },
+    { k: 'fixedOtAmount', step: 1000 },
+    { k: 'fixedOtHours', step: 1 },
+    { k: 'extraOtPaid', type: 'check' },
+    { k: 'bonusMonths', step: 0.1 },
+    { k: 'otherAnnual', step: 10000 },
+    { k: 'minWage', step: 1 },
+    { group: 'work' },
+    { k: 'holidays', step: 1 },
+    { k: 'paidLeaveUsed', step: 1 },
+    { k: 'hoursPerDay', step: 0.25 },
+    { k: 'breakMinutes', step: 5 },
+    { k: 'actualOt', step: 1 },
+    { group: 'life' },
+    { k: 'commuteMin', step: 5 },
+    { k: 'sleepHours', step: 0.5 },
+    { k: 'choresHours', step: 0.5 },
+    { k: 'takeHomeRate', step: 0.01 },
+  ].map((f) => (f.k ? Object.assign(f, C.fields[f.k]) : { group: C.groups[f.group] }));
 
   const DAY_PARTS = [
-    ['sleep', '睡眠', '#94a3b8'],
-    ['chores', '杂务', '#cbd5e1'],
-    ['work', '所定', '#3b82f6'],
-    ['overtime', '加班', '#ef4444'],
-    ['break', '午休', '#93c5fd'],
-    ['commute', '通勤', '#f59e0b'],
-    ['free', '自由', '#22c55e'],
-  ];
+    ['sleep', '#94a3b8'],
+    ['chores', '#cbd5e1'],
+    ['work', '#3b82f6'],
+    ['overtime', '#ef4444'],
+    ['break', '#93c5fd'],
+    ['commute', '#f59e0b'],
+    ['free', '#22c55e'],
+  ].map(([k, color]) => [k, C.dayParts[k], color]);
 
   const yen = (v) => '¥' + Math.round(v).toLocaleString('ja-JP');
   const man = (v) => (v / 10000).toLocaleString('ja-JP', { maximumFractionDigits: 1 }) + ' 万円';
@@ -48,6 +64,7 @@
   let cols = load();
   const $cols = document.getElementById('cols');
   const tpl = document.getElementById('col-tpl');
+  localize(tpl.content);
 
   // ── 预填 ──
   const fromHash = readHash();
@@ -104,7 +121,7 @@
     if (c._source && (c._source.title || c._source.url)) {
       const src = node.querySelector('.source');
       src.hidden = false;
-      src.append('从求人票带入（请核对高亮的字段）：');
+      src.append(C.source);
       const a = document.createElement('a');
       a.textContent = c._source.title || c._source.url;
       if (/^https?:/.test(c._source.url)) { a.href = c._source.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; }
@@ -126,6 +143,7 @@
       const lab = document.createElement('span');
       lab.className = 'lab';
       lab.textContent = f.label;
+      lab.dataset.pre = C.prefilled;
       if (f.jp) {
         const jp = document.createElement('small');
         jp.textContent = f.jp;
@@ -181,7 +199,7 @@
       set('hourlyNominal', yen(r.hourlyNominal));
       set('hourlyActual', yen(r.hourlyActual));
       set('annualBoundHours', Math.round(r.annualBoundHours).toLocaleString('ja-JP') + ' h');
-      set('workdayFree', hrs(r.workdayFree) + ' / 天');
+      set('workdayFree', hrs(r.workdayFree) + C.perDay);
       set('weeklyFree', hrs(r.weeklyFree));
       set('freeShare', Math.round(r.freeShare * 100) + '%');
       set('minWageHourly', yen(r.minWageHourly));
@@ -210,7 +228,7 @@
       if (total > 24.05) {
         const li = document.createElement('span');
         li.className = 'over';
-        li.textContent = `一天超出 24h（${hrs(total - 24)}），请检查输入`;
+        li.textContent = C.over24(hrs(total - 24));
         legend.appendChild(li);
       }
 

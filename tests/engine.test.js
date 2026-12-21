@@ -5,6 +5,10 @@ const assert = require('node:assert');
 const fs = require('fs');
 const path = require('path');
 
+// 单元测试按中文文案运行
+globalThis.KJR_LANG = 'zh';
+require('../src/locales/zh.js');
+require('../src/shared/i18n.js');
 require('../src/shared/normalize.js');
 require('../src/rules/rules.js');
 require('../src/core/engine.js');
@@ -144,3 +148,11 @@ test('所有规则的正则都能编译，且 id 唯一', () => {
   }
 });
 
+
+test('薪资区间：「＜月給＞」单独一行、金额在下一行也能识别', () => {
+  assert.deepStrictEqual(levelOf(KJR.analyze('＜月給＞\n200,000円〜500,000円'), 'salary-range-yen'), ['yellow']);
+  assert.deepStrictEqual(levelOf(KJR.analyze('【月給】\n20万円〜40万円'), 'salary-range-man'), ['yellow']);
+  // 幅度不到 1.8 倍不标
+  assert.ok(!has(KJR.analyze('＜月給＞\n301,000円〜418,000円'), 'salary-range-yen'));
+  assert.strictEqual(KJR.extractOffer('＜月給＞\n301,000円〜418,000円').monthly, 301000);
+});

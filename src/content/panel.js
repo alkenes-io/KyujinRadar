@@ -5,38 +5,20 @@
   'use strict';
   const KJR = (root.KJR = root.KJR || {});
 
-  const STR = {
-    title: 'KyujinRadar',
-    subtitle: '求人排雷',
-    red: '高危',
-    yellow: '需核实',
-    green: '加分',
-    unit: '项',
-    rescan: '重新扫描',
-    calc: '用这份求人算真实时薪',
-    collapse: '折叠',
-    expand: '展开',
-    close: '关闭并清除高亮',
-    hideMarks: '隐藏高亮',
-    showMarks: '显示高亮',
-    scope: { selection: '范围：选中的文字', posting: '范围：自动识别的求人正文', main: '范围：页面主内容', body: '范围：整个页面' },
-    marks: (n) => `页面高亮 ${n} 处`,
-    notPosting: '页面中未识别到求人票的常见字段（給与・勤務地・休日等）。',
-    empty: '没有命中任何规则。',
-    missingTag: '页面中未找到相关记载',
-    srcTag: '原文',
-    noteTag: '说明',
-    filterAll: '显示全部',
-    onPage: (i, n) => (n > 1 ? `第 ${i}/${n} 处` : ''),
-    hint: '点条目跳到原文；选中一段文字后再点图标，只扫描选中部分。',
-  };
+  // 文案在 src/locales/<语言>.js
+  const STR = KJR.T.panel;
+
+  // 汉字字形跟随界面语言：日语界面把日文字体排在前面，避免 Windows 上显示成中文字形
+  const FONT = KJR.lang === 'zh'
+    ? '-apple-system,BlinkMacSystemFont,"Hiragino Sans","PingFang SC","Noto Sans CJK SC","Yu Gothic UI",sans-serif'
+    : '-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Meiryo","Noto Sans CJK JP","Noto Sans JP",sans-serif';
 
   const CSS = `
     :host{all:initial}
     *{box-sizing:border-box}
     .card{position:fixed;right:16px;bottom:16px;width:380px;max-width:calc(100vw - 24px);max-height:min(70vh,640px);
       display:flex;flex-direction:column;background:#fff;color:#1f2328;border:1px solid #d0d7de;border-radius:12px;
-      box-shadow:0 8px 28px rgba(0,0,0,.18);font:13px/1.5 -apple-system,BlinkMacSystemFont,"Hiragino Sans","PingFang SC","Noto Sans CJK SC","Yu Gothic UI",sans-serif;
+      box-shadow:0 8px 28px rgba(0,0,0,.18);font:13px/1.5 ${FONT};
       z-index:2147483647;overflow:hidden}
     .card.collapsed{max-height:none}
     .card.collapsed .body,.card.collapsed .meta{display:none}
@@ -47,6 +29,8 @@
     button{all:unset;box-sizing:border-box;cursor:pointer;border-radius:6px;padding:3px 6px;color:#57606a;font-size:13px;line-height:1.2}
     button:hover{background:#f3f4f6;color:#1f2328}
     button:focus-visible{outline:2px solid #3b82f6}
+    .icon{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;padding:0}
+    .icon svg{width:16px;height:16px;display:block}
     .stats{display:flex;gap:0;padding:2px 12px 8px;font-size:13px;white-space:nowrap}
     .stat{all:unset;box-sizing:border-box;cursor:pointer;padding:2px 4px;border-radius:6px}
     .stat:hover{background:#f6f8fa}
@@ -99,6 +83,32 @@
     return e;
   }
 
+  // 标题栏的图标：同一尺寸的线条 SVG（Unicode 符号在各字体里大小不一）。
+  // 用 createElementNS 生成，不用 innerHTML，避免受网页 Trusted Types 策略影响
+  const HALF_R = 'M8 2.5a5.5 5.5 0 0 1 0 11z';
+  const HALF_L = 'M8 2.5a5.5 5.5 0 0 0 0 11z';
+  const ICONS = {
+    rescan: [['path', { d: 'M13 8a5 5 0 1 1-1.5-3.6' }], ['path', { d: 'M13 2.5v3h-3' }]],
+    marksOn: [['circle', { cx: 8, cy: 8, r: 5.5 }], ['path', { d: HALF_R, fill: 'currentColor', stroke: 'none' }]],
+    marksOff: [['circle', { cx: 8, cy: 8, r: 5.5 }], ['path', { d: HALF_L, fill: 'currentColor', stroke: 'none' }]],
+    collapse: [['path', { d: 'M4 6l4 4 4-4' }]],
+    expand: [['path', { d: 'M4 10l4-4 4 4' }]],
+    close: [['path', { d: 'M4 4l8 8M12 4l-8 8' }]],
+  };
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+
+  function svg(tag, attrs) {
+    const e = document.createElementNS(SVG_NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    return e;
+  }
+
+  function iconButton(name, label, onclick) {
+    const icon = svg('svg', { viewBox: '0 0 16 16', fill: 'none', stroke: 'currentColor', 'stroke-width': 1.6, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true' });
+    for (const [tag, attrs] of ICONS[name]) icon.appendChild(svg(tag, attrs));
+    return el('button', { class: 'icon', title: label, 'aria-label': label, onclick }, [icon]);
+  }
+
   function ensureHost() {
     if (host && host.isConnected) return;
     host = document.createElement('div');
@@ -128,7 +138,7 @@
 
   function build() {
     const { result, handlers } = state;
-    const card = el('div', { class: 'card' + (state.collapsed ? ' collapsed' : '') });
+    const card = el('div', { class: 'card' + (state.collapsed ? ' collapsed' : ''), lang: KJR.lang === 'zh' ? 'zh-CN' : 'ja' });
     if (state.pos) {
       card.style.left = state.pos.x + 'px';
       card.style.top = state.pos.y + 'px';
@@ -139,29 +149,25 @@
     const header = el('header', null, [
       el('span', { class: 'brand' }, [STR.title, el('small', { text: STR.subtitle })]),
       el('span', { class: 'spacer' }),
-      el('button', { title: STR.rescan, 'aria-label': STR.rescan, text: '⟳', onclick: () => handlers.rescan() }),
-      el('button', {
-        title: state.marksVisible ? STR.hideMarks : STR.showMarks,
-        text: state.marksVisible ? '◐' : '◑',
-        onclick: () => { state.marksVisible = !state.marksVisible; KJR.dom.setMarksVisible(state.marksVisible); rerender(); },
+      iconButton('rescan', STR.rescan, () => handlers.rescan()),
+      iconButton(state.marksVisible ? 'marksOn' : 'marksOff', state.marksVisible ? STR.hideMarks : STR.showMarks, () => {
+        state.marksVisible = !state.marksVisible; KJR.dom.setMarksVisible(state.marksVisible); rerender();
       }),
-      el('button', {
-        title: state.collapsed ? STR.expand : STR.collapse,
-        text: state.collapsed ? '▴' : '▾',
-        onclick: () => { state.collapsed = !state.collapsed; rerender(); },
+      iconButton(state.collapsed ? 'expand' : 'collapse', state.collapsed ? STR.expand : STR.collapse, () => {
+        state.collapsed = !state.collapsed; rerender();
       }),
-      el('button', { title: STR.close, 'aria-label': STR.close, text: '✕', onclick: () => handlers.close() }),
+      iconButton('close', STR.close, () => handlers.close()),
     ]);
     makeDraggable(header, card);
     card.appendChild(header);
 
-    // 统计行：高危 X 项｜需核实 Y 项｜加分 Z 项
+    // 统计行：高危 X 项｜需核实 Y 项｜加分 Z 项（日语：重点確認 X 件｜要確認 Y 件｜注目項目 Z 件）
     const stats = el('div', { class: 'stats' });
     KJR.LEVELS.forEach((lv, i) => {
       if (i) stats.appendChild(el('span', { class: 'sep', text: '｜' }));
       stats.appendChild(el('button', {
         class: `stat ${lv}` + (state.filter && state.filter !== lv ? ' dim' : ''),
-        title: state.filter === lv ? STR.filterAll : `只看${STR[lv]}`,
+        title: state.filter === lv ? STR.filterAll : STR.filterOnly(STR[lv]),
         onclick: () => { state.filter = state.filter === lv ? null : lv; rerender(); },
       }, [STR[lv], el('b', { text: String(result.counts[lv]) }), STR.unit]));
     });
