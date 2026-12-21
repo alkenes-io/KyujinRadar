@@ -5,6 +5,7 @@
 - Japanese UI, now the default language. Chinese browsers still show Simplified Chinese.
 - UI text moved to `src/locales/` (one file per language).
 - Header buttons on the scan card now use icons of the same size.
+- Salary ranges are now found when 「月給」 is a heading on its own line (e.g. 「＜月給＞」) and the amount is on the next line.
 - README in Japanese; Chinese version in `README.zh-CN.md`.
 
 ## 0.3.0

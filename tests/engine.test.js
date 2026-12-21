@@ -148,3 +148,11 @@ test('所有规则的正则都能编译，且 id 唯一', () => {
   }
 });
 
+
+test('薪资区间：「＜月給＞」单独一行、金额在下一行也能识别', () => {
+  assert.deepStrictEqual(levelOf(KJR.analyze('＜月給＞\n200,000円〜500,000円'), 'salary-range-yen'), ['yellow']);
+  assert.deepStrictEqual(levelOf(KJR.analyze('【月給】\n20万円〜40万円'), 'salary-range-man'), ['yellow']);
+  // 幅度不到 1.8 倍不标
+  assert.ok(!has(KJR.analyze('＜月給＞\n301,000円〜418,000円'), 'salary-range-yen'));
+  assert.strictEqual(KJR.extractOffer('＜月給＞\n301,000円〜418,000円').monthly, 301000);
+});

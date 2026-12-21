@@ -23,10 +23,10 @@
     const out = {};
     const byRule = (id) => hits.find((h) => h.ruleId === id);
 
-    // 月薪（取下限）。「月給25万円」「月給:242,060円」「月給 430,000円~」
+    // 月薪（取下限）。「月給25万円」「月給:242,060円」「月給 430,000円~」「＜月給＞（换行）301,000円~」
     // 跳过试用 / 研修期间的月薪（如「試用期間3ヶ月：月給20万円」）
     let m;
-    const monthlyRe = /月給\s*[:：]?\s*(?:約)?\s*((?:\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?)(?:\s*万\s*(?:\d{1,4})?)?)\s*(?:円|万)/g;
+    const monthlyRe = /月給\s*[>＞》】」\])）]?\s*[:：]?\s*(?:約)?\s*((?:\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?)(?:\s*万\s*(?:\d{1,4})?)?)\s*(?:円|万)/g;
     while ((m = monthlyRe.exec(text)) !== null) {
       const before = text.slice(Math.max(0, m.index - 25), m.index);
       if (/試用|研修|見習/.test(before.split('\n').pop())) continue;

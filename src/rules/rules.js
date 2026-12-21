@@ -25,6 +25,8 @@
   const FIXED_OT = '(?:固定残業|みなし残業|見込み?残業|定額残業|固定時間外|みなし時間外)';
 
   const r = (src, flags) => new RegExp(src, flags || '');
+  // 「月給」：后面可以跟标题的右括号（「＜月給＞」「【月給】」），金额可以在下一行
+  const GEKKYU = '月給\\s*[>》】」\\])]?\\s*[:：]?\\s*';
   // 文案在 src/locales/<语言>.js 里：静态的按规则 ID 取（T.rules），带数值的由 X 里的函数生成
   const T = KJR.T;
   const X = T.ruleText;
@@ -148,14 +150,14 @@
       id: 'salary-range-man',
       level: 'yellow',
       cat: 'pay',
-      re: r('月給\\s*[:：]?\\s*(\\d+(?:\\.\\d+)?)\\s*万円?\\s*[〜~\\-ー－]\\s*(\\d+(?:\\.\\d+)?)\\s*万'),
+      re: r(GEKKYU + '(\\d+(?:\\.\\d+)?)\\s*万円?\\s*[〜~\\-ー－]\\s*(\\d+(?:\\.\\d+)?)\\s*万'),
       judge: (m) => rangeJudge(parseFloat(m[1]), parseFloat(m[2])),
     },
     {
       id: 'salary-range-yen',
       level: 'yellow',
       cat: 'pay',
-      re: r('月給\\s*[:：]?\\s*(\\d{2,3},\\d{3})\\s*円?\\s*[〜~\\-ー－]\\s*(\\d{2,3},\\d{3})\\s*円'),
+      re: r(GEKKYU + '(\\d{2,3},\\d{3})\\s*円?\\s*[〜~\\-ー－]\\s*(\\d{2,3},\\d{3})\\s*円'),
       judge: (m) => rangeJudge(+m[1].replace(/,/g, ''), +m[2].replace(/,/g, '')),
     },
     {
