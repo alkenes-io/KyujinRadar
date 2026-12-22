@@ -201,6 +201,8 @@
       source: '求人票から取り込みました（ハイライトした項目をご確認ください）：',
       prefilled: '取込済み',
       perDay: ' / 日',
+      // 年收：以「万円」显示，保留一位小数
+      annual: (v) => (v / 10000).toLocaleString('ja-JP', { maximumFractionDigits: 1 }) + ' 万円',
       over24: (h) => `1日の合計が24時間を超えています（+${h}）。入力をご確認ください`,
       // 计算结果下方的提醒（src/calculator/calc-core.js）
       warn: {

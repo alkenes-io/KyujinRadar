@@ -1,0 +1,8 @@
+{
+  "extName": { "message": "KyujinRadar 日本職缺檢查" },
+  "extDescription": { "message": "一鍵掃描日本職缺：在瀏覽器內自動找出固定加班費、全年休假日、僱用型態等內容，以紅、黃、綠標示並彙整，附 Offer 時薪試算。不連網。" },
+  "actionTitle": { "message": "掃描此頁的職缺（Alt+Shift+K）" },
+  "openCalculator": { "message": "開啟 Offer 時薪試算" },
+  "countsTitle": { "message": "KyujinRadar：重點確認 $RED$｜需確認 $YELLOW$｜加分 $GREEN$", "placeholders": { "red": { "content": "$1" }, "yellow": { "content": "$2" }, "green": { "content": "$3" } } },
+  "cannotScan": { "message": "KyujinRadar：無法掃描此網頁（$ERROR$）", "placeholders": { "error": { "content": "$1" } } }
+}

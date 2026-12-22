@@ -8,10 +8,15 @@
   // 文案在 src/locales/<语言>.js
   const STR = KJR.T.panel;
 
-  // 汉字字形跟随界面语言：日语界面把日文字体排在前面，避免 Windows 上显示成中文字形
-  const FONT = KJR.lang === 'zh'
-    ? '-apple-system,BlinkMacSystemFont,"Hiragino Sans","PingFang SC","Noto Sans CJK SC","Yu Gothic UI",sans-serif'
-    : '-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Meiryo","Noto Sans CJK JP","Noto Sans JP",sans-serif';
+  // 汉字字形跟随界面语言：日语界面把日文字体排在前面，避免 Windows 上显示成中文字形；
+  // 英文界面西文字体优先，其中的日文原词用日文字体
+  const FONTS = {
+    ja: '-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Meiryo","Noto Sans CJK JP","Noto Sans JP",sans-serif',
+    zh: '-apple-system,BlinkMacSystemFont,"Hiragino Sans","PingFang SC","Noto Sans CJK SC","Yu Gothic UI",sans-serif',
+    'zh-TW': '-apple-system,BlinkMacSystemFont,"PingFang TC","Microsoft JhengHei UI","Microsoft JhengHei","Noto Sans CJK TC","Noto Sans TC",sans-serif',
+    en: '-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Hiragino Sans","Yu Gothic UI","Meiryo","Noto Sans CJK JP","Noto Sans JP",sans-serif',
+  };
+  const FONT = FONTS[KJR.lang];
 
   const CSS = `
     :host{all:initial}
@@ -138,7 +143,7 @@
 
   function build() {
     const { result, handlers } = state;
-    const card = el('div', { class: 'card' + (state.collapsed ? ' collapsed' : ''), lang: KJR.lang === 'zh' ? 'zh-CN' : 'ja' });
+    const card = el('div', { class: 'card' + (state.collapsed ? ' collapsed' : ''), lang: KJR.htmlLang });
     if (state.pos) {
       card.style.left = state.pos.x + 'px';
       card.style.top = state.pos.y + 'px';

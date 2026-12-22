@@ -67,8 +67,8 @@
 ```
 manifest.json                 MV3；权限：activeTab, scripting, contextMenus
 src/background/service-worker.js   点击图标时注入内容脚本、角标、右键菜单、打开计算器
-src/locales/ja.js, zh.js      界面文案（日语、简体中文），键名一致
-src/shared/i18n.js            按浏览器语言选文案：中文浏览器显示中文，其他显示日语
+src/locales/                  界面文案：ja.js 日语、zh.js 简体中文、zh-TW.js 繁体中文（台湾）、en.js 英文，键名一致
+src/shared/i18n.js            按浏览器语言选文案：英文、繁体中文、简体中文各用对应文案，其他显示日语
 src/shared/normalize.js       全角→半角（一字换一字，保证高亮位置不偏移）、日元金额解析
 src/rules/rules.js            规则库（正则 + 数值判定）
 src/core/engine.js            纯函数：匹配、去重、上下文截取、缺失项检查、分组统计
@@ -81,7 +81,7 @@ tests/                        Node 单元测试 + 样例求人页 + Playwright �
 docs/                         调研笔记、规则一览
 ```
 
-- 界面语言：日语（默认）和简体中文。界面文案在 `src/locales/`，商店名称和简介在 `_locales/`。加一种语言 = 照着 `ja.js` 多放一个文件。
+- 界面语言：日语（默认）、简体中文、繁体中文（台湾）和英文。界面文案在 `src/locales/`，商店名称和简介在 `_locales/`。加一种语言：照着 `ja.js` 多放一个文件，再加进 `service-worker.js` 的注入列表、`calculator.html`、`i18n.js` 的语言判断和 `panel.js` 的字体表。
 - 语言：纯 JavaScript（ES2020+，无构建步骤、无依赖），可以直接加载。
 - 核心逻辑（`normalize / rules / engine / extract / calc-core`）不依赖 DOM，在 Node 里直接测试。
 - 内容脚本挂在 `globalThis.KJR` 命名空间下，运行在扩展的隔离环境，不污染网页。
@@ -100,7 +100,7 @@ docs/                         调研笔记、规则一览
 }
 ```
 
-标题和说明不写在规则里，按规则 ID 写在 `src/locales/ja.js` 和 `zh.js` 的 `rules` 里；带数值的标题是 `ruleText`（上面的 `X`）里的函数。
+标题和说明不写在规则里，按规则 ID 写在 `src/locales/` 各语言文件的 `rules` 里；带数值的标题是 `ruleText`（上面的 `X`）里的函数。
 
 - 文本已做全角→半角，正则里数字写半角即可。
 - 间隔用 `[^。\n]{0,N}?`，避免跨句。

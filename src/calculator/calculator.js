@@ -12,7 +12,7 @@
   const C = KJR.T.calc; // 文案在 src/locales/<语言>.js
 
   // 页面上的固定文字（HTML 里只放 data-t 键名）
-  document.documentElement.lang = KJR.lang === 'zh' ? 'zh-CN' : 'ja';
+  document.documentElement.lang = KJR.htmlLang;
   localize(document);
   // howList 是语言文件里写死的固定文案，不含外部内容
   for (const e of document.querySelectorAll('[data-t-html]')) e.innerHTML = C[e.dataset.tHtml];
@@ -58,7 +58,6 @@
   ].map(([k, color]) => [k, C.dayParts[k], color]);
 
   const yen = (v) => '¥' + Math.round(v).toLocaleString('ja-JP');
-  const man = (v) => (v / 10000).toLocaleString('ja-JP', { maximumFractionDigits: 1 }) + ' 万円';
   const hrs = (v) => (Math.round(v * 10) / 10).toLocaleString('ja-JP') + ' h';
 
   let cols = load();
@@ -194,8 +193,8 @@
       };
       set('hourlyReal', yen(r.hourlyReal));
       set('hourlyRealNet', yen(r.hourlyRealNet));
-      set('annualGross', man(r.annualGross));
-      set('annualNet', man(r.annualNet));
+      set('annualGross', C.annual(r.annualGross));
+      set('annualNet', C.annual(r.annualNet));
       set('hourlyNominal', yen(r.hourlyNominal));
       set('hourlyActual', yen(r.hourlyActual));
       set('annualBoundHours', Math.round(r.annualBoundHours).toLocaleString('ja-JP') + ' h');

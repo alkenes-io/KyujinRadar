@@ -201,6 +201,8 @@
       source: '从求人票带入（请核对高亮的字段）：',
       prefilled: '已带入',
       perDay: ' / 天',
+      // 年收：以「万円」显示，保留一位小数
+      annual: (v) => (v / 10000).toLocaleString('ja-JP', { maximumFractionDigits: 1 }) + ' 万円',
       over24: (h) => `一天超出 24h（${h}），请检查输入`,
       // 计算结果下方的提醒（src/calculator/calc-core.js）
       warn: {

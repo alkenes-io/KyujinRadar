@@ -7,7 +7,9 @@
 
 const CONTENT_FILES = [
   'src/locales/zh.js',
+  'src/locales/zh-TW.js',
   'src/locales/ja.js',
+  'src/locales/en.js',
   'src/shared/i18n.js',
   'src/shared/normalize.js',
   'src/rules/rules.js',
