@@ -40,13 +40,13 @@
       return {
         level: 'red',
         label: X.fixedOtOver45(h),
-        tip: X.fixedOtOver45Tip,
+        tip: X.fixedOtOver45Tip(h),
       };
     }
     return {
       level: 'yellow',
       label: X.fixedOt(h),
-      tip: X.fixedOtTip,
+      tip: X.fixedOtTip(h),
     };
   }
 
@@ -55,8 +55,8 @@
     const h = parseFloat(b || a);
     if (!(h >= 0 && h < 300)) return null;
     if (h >= 80) return { level: 'red', label: X.avgOt80(h), tip: X.avgOt80Tip };
-    if (h >= 45) return { level: 'red', label: X.avgOt45(h), tip: X.avgOt45Tip };
-    if (h > 20) return { level: 'yellow', label: X.avgOt(h), tip: '' };
+    if (h >= 45) return { level: 'red', label: X.avgOt45(h), tip: X.avgOt45Tip(h) };
+    if (h > 20) return { level: 'yellow', label: X.avgOt(h), tip: X.avgOtTip(h) };
     return { level: 'green', label: X.avgOt(h), tip: '' };
   }
 

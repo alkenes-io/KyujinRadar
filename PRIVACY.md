@@ -29,8 +29,8 @@ KyujinRadar（以下「本拡張機能」）は、ユーザーデータを収集
 KyujinRadar ("the extension") does not collect, transmit or sell any user data.
 
 - **Page content**: Only when you click the toolbar icon, press the keyboard shortcut or use the icon's context menu, the extension reads the text of the current tab and matches it with local regular expressions inside your browser. Nothing is sent to any server.
-- **Hourly wage simulator**: Values you enter in the simulator, and the title and URL carried over from a job posting, are stored in your browser's localStorage only to restore the simulator next time. The simulator's "すべてリセット" (reset all) button or uninstalling the extension clears them.
+- **Hourly wage simulator**: Values you enter in the simulator, and the title and URL carried over from a job posting, are stored in your browser's localStorage only to restore the simulator next time. The simulator's "Reset all" button or uninstalling the extension clears them.
 - **Network**: The extension makes no network requests, uses no third-party analytics and loads no remote code. The simulator page contains a link to the website of Japan's Ministry of Health, Labour and Welfare, opened only if you click it.
-- **Permissions**: `activeTab` and `scripting` inject the scanning script into the current page when you act on it; `contextMenus` adds "時給シミュレーターを開く" (open the hourly wage simulator) to the icon's context menu. No persistent host permissions are requested.
+- **Permissions**: `activeTab` and `scripting` inject the scanning script into the current page when you act on it; `contextMenus` adds "Open the hourly wage simulator" to the icon's context menu. No persistent host permissions are requested.
 
 Questions: please open an issue at https://github.com/alkenes-io/KyujinRadar/issues

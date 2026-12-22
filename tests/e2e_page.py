@@ -3,6 +3,7 @@
 在无头 Chrome 里打开样例页，按 background 的顺序注入内容脚本，运行扫描并截图。
 
 用法：python3 tests/e2e_page.py [输出目录]
+界面语言：默认日语；设置环境变量 KJR_LOCALE（如 en-US、zh-TW、zh-CN）可换
 依赖：pip install playwright，再运行 playwright install chromium；或设置 CHROME_PATH 指向本机 Chrome
 """
 import json
@@ -15,10 +16,11 @@ from playwright.sync_api import sync_playwright
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / 'tests' / 'out'
+LOCALE = os.environ.get('KJR_LOCALE', 'ja-JP')
 OUT.mkdir(parents=True, exist_ok=True)
 
 FILES = [
-    'src/locales/zh.js', 'src/locales/ja.js', 'src/shared/i18n.js', 'src/shared/normalize.js', 'src/rules/rules.js', 'src/core/engine.js', 'src/core/extract.js',
+    'src/locales/zh.js', 'src/locales/zh-TW.js', 'src/locales/ja.js', 'src/locales/en.js', 'src/shared/i18n.js', 'src/shared/normalize.js', 'src/rules/rules.js', 'src/core/engine.js', 'src/core/extract.js',
     'src/content/dom-scan.js', 'src/content/panel.js', 'src/content/main.js',
 ]
 
@@ -26,7 +28,7 @@ FILES = [
 def main():
     with sync_playwright() as p:
         browser = p.chromium.launch(executable_path=os.environ.get('CHROME_PATH') or None, headless=True)
-        page = browser.new_page(viewport={'width': 1280, 'height': 900})
+        page = browser.new_page(locale=LOCALE, viewport={'width': 1280, 'height': 900})
         errors = []
         page.on('pageerror', lambda e: errors.append(str(e)))
         page.goto((ROOT / 'tests/fixtures/sample-page.html').as_uri())
@@ -54,7 +56,7 @@ def main():
         flashed = page.evaluate("() => document.querySelectorAll('mark.kjr-flash').length")
 
         # エン転職风格：推荐卡片里重复的「職種・勤務地・給与」比正文还多，正文仍应被识别
-        ep = browser.new_page(viewport={'width': 1280, 'height': 900})
+        ep = browser.new_page(locale=LOCALE, viewport={'width': 1280, 'height': 900})
         ep.on('pageerror', lambda e: errors.append('en: ' + str(e)))
         ep.goto((ROOT / 'tests/fixtures/en-like-page.html').as_uri())
         for f in FILES:
@@ -64,7 +66,7 @@ def main():
         ep.close()
 
         # 左右分割布局（类似 Indeed）：只扫右侧详情栏；点条目时只滚动详情栏，整个页面不动
-        sp = browser.new_page(viewport={'width': 1280, 'height': 800})
+        sp = browser.new_page(locale=LOCALE, viewport={'width': 1280, 'height': 800})
         sp.on('pageerror', lambda e: errors.append('split: ' + str(e)))
         sp.goto((ROOT / 'tests/fixtures/split-pane-page.html').as_uri())
         for f in FILES:
@@ -89,7 +91,7 @@ def main():
         after = page.evaluate("() => ({marks: document.querySelectorAll('mark.kjr-mark').length, host: !!document.getElementById('kjr-host'), text: document.querySelector('main').innerText})")
 
         # 计算器：用扫描结果预填，再加一列对比
-        calc = browser.new_page(viewport={'width': 1280, 'height': 1500})
+        calc = browser.new_page(locale=LOCALE, viewport={'width': 1280, 'height': 1500})
         calc.on('pageerror', lambda e: errors.append('calc: ' + str(e)))
         calc.goto((ROOT / 'src/calculator/calculator.html').as_uri() + '#' + quote(json.dumps(params, ensure_ascii=False)))
         calc.wait_for_timeout(200)
@@ -119,7 +121,7 @@ def main():
         # doda 风格页面：面包屑、「这家公司的其他求人」、推荐卡片都不应被扫描
         noise = {}
         for variant in ('posting', 'fallback'):
-            dp = browser.new_page(viewport={'width': 1280, 'height': 1000})
+            dp = browser.new_page(locale=LOCALE, viewport={'width': 1280, 'height': 1000})
             dp.on('pageerror', lambda e: errors.append('doda: ' + str(e)))
             dp.goto((ROOT / 'tests/fixtures/doda-like-page.html').as_uri())
             if variant == 'fallback':

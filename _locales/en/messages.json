@@ -1,5 +1,8 @@
 {
-  "extName": { "message": "KyujinRadar — Japanese Job Posting Red-Flag Scanner" },
-  "extDescription": { "message": "Local scan of Japanese job postings: highlights fixed overtime, holidays, contract type, etc. With a real hourly wage calculator." },
-  "actionTitle": { "message": "Scan this job posting (Alt+Shift+K)" }
+  "extName": { "message": "KyujinRadar — Japanese Job Posting Checker" },
+  "extDescription": { "message": "Scans Japanese job postings in your browser. Highlights fixed overtime, days off, contract type and more. Has a wage simulator." },
+  "actionTitle": { "message": "Scan this job posting (Alt+Shift+K)" },
+  "openCalculator": { "message": "Open the hourly wage simulator" },
+  "countsTitle": { "message": "KyujinRadar: Review first $RED$ | To check $YELLOW$ | Notable $GREEN$", "placeholders": { "red": { "content": "$1" }, "yellow": { "content": "$2" }, "green": { "content": "$3" } } },
+  "cannotScan": { "message": "KyujinRadar: this page cannot be scanned ($ERROR$)", "placeholders": { "error": { "content": "$1" } } }
 }

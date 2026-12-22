@@ -31,7 +31,7 @@ test('基本算例：固定残业 30h、实际加班 40h', () => {
 test('超过 60h 的部分按 1.5 倍', () => {
   const r = KJR.computeOffer({ monthly: 240000, fixedOtAmount: 0, fixedOtHours: 0, actualOt: 70, holidays: 125, hoursPerDay: 8 });
   near(r.extraPayMonthly, r.baseHourly * (60 * 1.25 + 10 * 1.5), 0.01);
-  assert.ok(r.warnings.some((w) => w.text.includes('45h')));
+  assert.ok(r.warnings.some((w) => w.text.includes('月45小时')));
 });
 
 test('加班费不另付时记为未计加班费的时间', () => {

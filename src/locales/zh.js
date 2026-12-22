@@ -7,6 +7,14 @@
   const KJR = (root.KJR = root.KJR || {});
   KJR.LOCALES = KJR.LOCALES || {};
 
+  // 与36协定一般上限（月45小时、年360小时）比较：按每月 h 小时持续12个月计算
+  const over36 = (h) => {
+    const y = Math.round(h * 12 * 10) / 10;
+    if (h > 45) return `每月${h}小时的话，全年为${y}小时，月、年均超过36协定的一般上限（月45小时、年360小时）。`;
+    if (h > 30) return `每月${h}小时的话，全年为${y}小时，超过36协定一般上限（月45小时、年360小时）中的年度上限。`;
+    return '';
+  };
+
   KJR.LOCALES.zh = {
     // ── 扫描卡片（src/content/panel.js）──
     panel: {
@@ -106,14 +114,15 @@
     // 带数值的规则标题与说明
     ruleText: {
       fixedOtOver45: (h) => `固定残業 ${h}h（≥45h）`,
-      fixedOtOver45Tip: '固定残业时长超过36协定的一般上限（月45小时、年360小时）。',
+      fixedOtOver45Tip: over36,
       fixedOt: (h) => `固定残業 ${h}h`,
-      fixedOtTip: '月薪中包含按固定时长预先支付的加班费（固定残業代）。',
+      fixedOtTip: (h) => '月薪中包含按固定时长预先支付的加班费（固定残業代）。' + over36(h),
       avgOt80: (h) => `月均加班 ${h}h（≥80h）`,
       avgOt45: (h) => `月均加班 ${h}h（≥45h）`,
       avgOt: (h) => `月均加班 ${h}h`,
       avgOt80Tip: '厚労省的过劳工伤认定基准：发病前2–6个月平均每月时间外劳动超过80小时，被认为与工作关联性强。',
-      avgOt45Tip: '超过36协定的一般上限（月45小时、年360小时）。',
+      avgOt45Tip: over36,
+      avgOtTip: over36,
       specialClause: (h) => `特别条款上限 月${h}h`,
       specialClauseTip: '特别条款的上限：年720小时、单月100小时未满、2–6个月平均80小时以内，超过月45小时每年最多6次（劳基法第36条）。',
       longDayTip: '法定劳动时间为每天8小时、每周40小时（劳基法第32条），超过部分为时间外劳动。',
@@ -192,13 +201,15 @@
       source: '从求人票带入（请核对高亮的字段）：',
       prefilled: '已带入',
       perDay: ' / 天',
+      // 年收：以「万円」显示，保留一位小数
+      annual: (v) => (v / 10000).toLocaleString('ja-JP', { maximumFractionDigits: 1 }) + ' 万円',
       over24: (h) => `一天超出 24h（${h}），请检查输入`,
       // 计算结果下方的提醒（src/calculator/calc-core.js）
       warn: {
         fixedUnderpaid: (rate, legal) => `固定残业代单价约 ${rate} 円/h；基本給时薪 × 1.25 ≈ ${legal} 円/h（劳基法第37条：时间外劳动割增25%以上）。`,
-        fixedOtOver45: (h) => `固定残业 ${h}h/月，超过36协定的一般上限（月45h）。`,
+        fixedOtOver45: (h) => `固定残业 ${h}h/月：${over36(h)}`,
         actualOt80: (h) => `实际加班 ${h}h/月。厚労省过劳工伤认定基准：发病前2–6个月平均每月80h。`,
-        actualOt45: (h) => `实际加班 ${h}h/月，超过36协定的一般上限（月45h）。`,
+        actualOt45: (h) => `实际加班 ${h}h/月：${over36(h)}`,
         unpaidOt: (h) => `每月约 ${h}h 加班未计加班费。`,
         holidaysLow: (d) => `年间休日 ${d} 天。每天8小时、每周40小时的法定工时下，年间休日约105天为下限。`,
         fixedOtUnused: '实际加班少于固定残业时长；固定残业代按约定时长支付。',
