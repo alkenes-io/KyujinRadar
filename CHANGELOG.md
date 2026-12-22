@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.5.0
 
 - English UI for English browsers, and Traditional Chinese (Taiwan) UI for zh-TW / zh-HK / zh-MO browsers. Other languages still show Japanese.
 - Neutral English store name: "Japanese Job Posting Checker".
