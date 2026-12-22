@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Overtime notes now compare the monthly and yearly 36協定 limits separately (45 h/month is at the monthly limit, but 540 h/year is over the yearly one).
+- Plainer wording in the Japanese store summary.
+
 ## 0.4.0
 
 - Japanese UI, now the default language. Chinese browsers still show Simplified Chinese.

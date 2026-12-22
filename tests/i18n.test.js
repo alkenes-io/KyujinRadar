@@ -86,3 +86,17 @@ test('各语言文件的键一致', () => {
   const norm = (o) => keys(o).filter((k) => !/^calc\.fields\.\w+\.jp$/.test(k)).sort();
   assert.deepStrictEqual(norm(K.LOCALES.ja), norm(K.LOCALES.zh));
 });
+
+test('36协定上限说明：正好45h只超年度上限，超过45h月、年都超，30h以下不提', () => {
+  const tip = (lang, h) => load(lang).analyze(`固定残業代5万円/${h}時間分を含む`).groups.find((g) => g.ruleId.startsWith('fixed-ot-hours')).tip;
+  assert.strictEqual(tip('ja', 45), '毎月45時間の場合、年540時間となり、36協定の原則的な上限（月45時間・年360時間）のうち年間の上限を超える計算です。');
+  assert.match(tip('ja', 50), /年600時間.*月・年ともに超える/);
+  assert.match(tip('ja', 40), /年480時間.*年間の上限を超える/);
+  assert.doesNotMatch(tip('ja', 30), /36協定/);
+  assert.match(tip('zh', 45), /540小时.*年度上限/);
+  assert.match(tip('zh', 50), /月、年均超过/);
+  // 计算器提醒用同一套判断
+  const warn = (h) => load('ja').computeOffer({ fixedOtHours: h, fixedOtAmount: 90000, actualOt: h }).warnings.map((w) => w.text).join('\n');
+  assert.doesNotMatch(warn(45), /月・年ともに/);
+  assert.match(warn(50), /月・年ともに/);
+});
