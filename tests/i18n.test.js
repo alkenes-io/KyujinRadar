@@ -155,21 +155,9 @@ test('_locales：各语言的键一致，简介不超过商店的 132 字上限'
 
 test('后台注入和计算器页面都加载了全部语言文件', () => {
   const sw = fs.readFileSync(path.join(ROOT, 'src/background/service-worker.js'), 'utf8');
-  const boot = fs.readFileSync(path.join(ROOT, 'src/calculator/boot.js'), 'utf8');
+  const html = fs.readFileSync(path.join(ROOT, 'src/calculator/calculator.html'), 'utf8');
   for (const f of fs.readdirSync(path.join(ROOT, 'src/locales'))) {
     assert.ok(sw.includes(`'src/locales/${f}'`), f);
-    assert.ok(boot.includes(`'../locales/${f}'`), f);
+    assert.ok(html.includes(`../locales/${f}"`), f);
   }
-});
-
-test('手动选择语言：优先于浏览器语言；没选或值无效时跟随浏览器', () => {
-  assert.strictEqual(load('zh-TW', 'ja').lang, 'zh-TW');
-  assert.strictEqual(load('zh-TW', 'ja').langSetting, 'zh-TW');
-  assert.strictEqual(load('ja', 'en-US').lang, 'ja');
-  for (const v of [null, 'auto', 'xx', 'toString']) {
-    const K = load(v, 'zh-TW');
-    assert.deepStrictEqual([K.lang, K.langSetting], ['zh-TW', 'auto'], String(v));
-  }
-  const K = load('en');
-  assert.deepStrictEqual(Object.keys(K.LANG_NAMES).sort(), Object.keys(K.LOCALES).sort());
 });

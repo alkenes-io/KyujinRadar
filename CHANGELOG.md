@@ -3,7 +3,6 @@
 ## 0.5.0
 
 - English UI for English browsers, and Traditional Chinese (Taiwan) UI for zh-TW / zh-HK / zh-MO browsers. Other languages still show Japanese.
-- Language menu on the scan card and in the simulator. It follows the browser by default; the choice is saved locally (new `storage` permission).
 - Neutral English store name: "Japanese Job Posting Checker".
 - Overtime notes now compare the monthly and yearly 36協定 limits separately (45 h/month is at the monthly limit, but 540 h/year is over the yearly one).
 - Plainer wording in the Japanese store summary.

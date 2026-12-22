@@ -14,16 +14,6 @@
   // 页面上的固定文字（HTML 里只放 data-t 键名）
   document.documentElement.lang = KJR.htmlLang;
   localize(document);
-
-  // 语言选择：保存后重新加载页面。在扫描卡片里换了语言时，已打开的计算器也会跟着换（填写的内容都已存在本机）
-  const $lang = document.getElementById('lang');
-  KJR.fillLangSelect($lang);
-  if (globalThis.chrome && chrome.storage) {
-    $lang.addEventListener('change', () => chrome.storage.local.set({ kjrLang: $lang.value }));
-    chrome.storage.onChanged.addListener((changes) => { if (changes.kjrLang) location.reload(); });
-  } else {
-    $lang.hidden = true; // 不在扩展里打开时无法保存
-  }
   // howList 是语言文件里写死的固定文案，不含外部内容
   for (const e of document.querySelectorAll('[data-t-html]')) e.innerHTML = C[e.dataset.tHtml];
 
