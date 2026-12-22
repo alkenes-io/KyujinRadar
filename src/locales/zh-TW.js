@@ -18,6 +18,9 @@
   };
 
   KJR.LOCALES['zh-TW'] = {
+    // ── 语言选择（扫描卡片和计算器）──
+    lang: { label: '介面語言', auto: '跟隨瀏覽器' },
+
     // ── 扫描卡片（src/content/panel.js）──
     panel: {
       title: 'KyujinRadar',

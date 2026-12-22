@@ -17,6 +17,9 @@
   };
 
   KJR.LOCALES.en = {
+    // ── 语言选择（扫描卡片和计算器）──
+    lang: { label: 'Display language', auto: 'Same as browser' },
+
     // ── 扫描卡片（src/content/panel.js）──
     panel: {
       title: 'KyujinRadar',

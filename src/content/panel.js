@@ -64,7 +64,11 @@
     .red .ctx em{background:rgba(255,92,92,.30)}.yellow .ctx em{background:rgba(255,206,46,.45)}.green .ctx em{background:rgba(74,201,120,.30)}
     .tip{margin-top:6px;color:#3d5a80;font-size:11.5px;line-height:1.55}
     .foot{padding:6px 12px 10px;border-top:1px solid #eaeef2;display:flex;flex-direction:column;gap:6px}
-    .btns{display:flex;gap:8px;justify-content:flex-end;align-items:center}
+    .btns{display:flex;gap:8px;justify-content:space-between;align-items:center}
+    .lang{display:flex;align-items:center;gap:4px;color:#656d76;min-width:0}
+    .lang svg{width:14px;height:14px;flex:none}
+    .lang select{font:inherit;font-size:11.5px;color:inherit;background:#fff;border:1px solid #d0d7de;border-radius:6px;padding:3px 4px;max-width:150px;cursor:pointer}
+    .lang select:focus-visible{outline:2px solid #3b82f6}
     .primary{background:#1f6feb;color:#fff;padding:5px 10px;border-radius:6px;font-weight:600;font-size:12.5px}
     .primary:hover{background:#1a5fd0;color:#fff}
     .hint{color:#8c959f;font-size:11px}
@@ -99,6 +103,7 @@
     collapse: [['path', { d: 'M4 6l4 4 4-4' }]],
     expand: [['path', { d: 'M4 10l4-4 4 4' }]],
     close: [['path', { d: 'M4 4l8 8M12 4l-8 8' }]],
+    lang: [['circle', { cx: 8, cy: 8, r: 5.8 }], ['path', { d: 'M2.2 8h11.6M8 2.2c-3.4 3.4-3.4 8.2 0 11.6M8 2.2c3.4 3.4 3.4 8.2 0 11.6' }]],
   };
   const SVG_NS = 'http://www.w3.org/2000/svg';
 
@@ -108,10 +113,20 @@
     return e;
   }
 
-  function iconButton(name, label, onclick) {
+  function lineIcon(name) {
     const icon = svg('svg', { viewBox: '0 0 16 16', fill: 'none', stroke: 'currentColor', 'stroke-width': 1.6, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true' });
     for (const [tag, attrs] of ICONS[name]) icon.appendChild(svg(tag, attrs));
-    return el('button', { class: 'icon', title: label, 'aria-label': label, onclick }, [icon]);
+    return icon;
+  }
+
+  function iconButton(name, label, onclick) {
+    return el('button', { class: 'icon', title: label, 'aria-label': label, onclick }, [lineIcon(name)]);
+  }
+
+  function langSelect() {
+    const sel = el('select', { onchange: () => state.handlers.setLang(sel.value) });
+    KJR.fillLangSelect(sel);
+    return el('span', { class: 'lang' }, [lineIcon('lang'), sel]);
   }
 
   function ensureHost() {
@@ -130,7 +145,7 @@
    * @param {object} s.result   engine.analyze 的结果
    * @param {Map} s.marks       hit id → mark[]
    * @param {string} s.scope
-   * @param {object} s.handlers {rescan, close, calc, jump(group, index)}
+   * @param {object} s.handlers {rescan, close, calc, setLang(lang), jump(group, index)}
    */
   function render(s) {
     const prev = state;
@@ -196,6 +211,7 @@
       card.appendChild(el('div', { class: 'foot' }, [
         el('span', { class: 'hint', text: STR.hint }),
         el('div', { class: 'btns' }, [
+          langSelect(),
           el('button', { class: 'primary', text: '¥ ' + STR.calc, onclick: () => handlers.calc() }),
         ]),
       ]));

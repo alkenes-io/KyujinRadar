@@ -92,6 +92,8 @@ def main():
 
         # 计算器：用扫描结果预填，再加一列对比
         calc = browser.new_page(locale=LOCALE, viewport={'width': 1280, 'height': 1500})
+        # 模拟 chrome.storage，让语言选单像在扩展里一样显示
+        calc.add_init_script("window.chrome = Object.assign(window.chrome || {}, { storage: { local: { get: async () => ({}), set: async () => {} }, onChanged: { addListener() {} } } });")
         calc.on('pageerror', lambda e: errors.append('calc: ' + str(e)))
         calc.goto((ROOT / 'src/calculator/calculator.html').as_uri() + '#' + quote(json.dumps(params, ensure_ascii=False)))
         calc.wait_for_timeout(200)
@@ -100,6 +102,7 @@ def main():
         calc.fill('.col[data-i="1"] input[name="holidays"]', '125')
         calc.fill('.col[data-i="1"] input[name="actualOt"]', '10')
         calc.wait_for_timeout(100)
+        lang_options = calc.evaluate("() => Array.from(document.querySelectorAll('#lang option')).map(o => o.value)")
         calc_state = calc.evaluate("""() => Array.from(document.querySelectorAll('.col')).map(c => ({
             name: c.querySelector('.name').value,
             real: c.querySelector('[data-r=hourlyReal]').textContent,
@@ -146,7 +149,7 @@ def main():
         'errors': errors,
     }
     print(json.dumps(report, ensure_ascii=False, indent=1))
-    ok = (all(not v['outside'] and v['total'] >= 8 for v in noise.values()) and noise['posting']['scope'] == 'posting' and
+    ok = (lang_options == ['auto', 'ja', 'en', 'zh-TW', 'zh'] and all(not v['outside'] and v['total'] >= 8 for v in noise.values()) and noise['posting']['scope'] == 'posting' and
           split_ok and en_like['scope'] == 'posting' and not en_like['outside'] and en_like['total'] >= 4 and not removed_ui and after_reset == ['求人X'] and after_edit == ['Offer A', '求人Y'] and len(calc_state) == 2 and calc_state[0]['prefilled'] and not errors and after['marks'] == 0 and not after['host'] and after['text'] == before_text and flashed >= 1)
     # 导航/侧栏/页脚/隐藏元素里的词不应出现
     texts = ' '.join(t for _, t in marks)

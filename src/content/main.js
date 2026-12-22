@@ -23,7 +23,7 @@
       result,
       marks,
       scope: collected.scope,
-      handlers: { rescan: () => run(), close, calc: openCalculator, jump },
+      handlers: { rescan: () => run(), close, calc: openCalculator, setLang, jump },
     });
 
     report(result.counts);
@@ -64,6 +64,11 @@
     params.url = location.href;
     if (last.result.hits.some((h) => h.ruleId === 'ot-not-paid')) params.extraOtPaid = false;
     send({ type: 'kjr:openCalculator', params });
+  }
+
+  /** 保存语言选择；后台会用新语言重新注入并扫描（文案在脚本加载时就已选定） */
+  function setLang(lang) {
+    send({ type: 'kjr:setLang', lang });
   }
 
   function report(counts) {
